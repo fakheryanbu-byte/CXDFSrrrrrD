@@ -69,6 +69,7 @@ interface UserAccessDraft {
 
 export const SettingsPage: React.FC<SettingsPageProps> = ({
   lang,
+  currentUser,
   hotelSettings,
   hotels,
   laundries,
@@ -80,6 +81,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   onSettingsUpdated,
   onRefreshAll,
 }) => {
+  const isOwnerAccount = Boolean(
+    currentUser.isOwnerAdmin &&
+      currentUser.email.trim().toLowerCase() === 'fakheryanbu@gmail.com',
+  );
   const str = t(lang);
   const rtl = isRTL(lang);
   const [activeTab, setActiveTab] = useState<SettingsTabKey>(initialTab);
@@ -150,10 +155,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   }, [str.loadError]);
 
   useEffect(() => {
-    if (activeTab === 'users') {
+    if (activeTab === 'users' && isOwnerAccount) {
       void loadUsers();
     }
-  }, [activeTab, loadUsers]);
+  }, [activeTab, isOwnerAccount, loadUsers]);
 
   const { pendingUsers, approvedUsers, inactiveUsers, legacyUsers } = useMemo(() => {
     const pending: AppUser[] = [];
@@ -405,6 +410,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       setChangingPasscode(false);
     }
   };
+
+  if (!isOwnerAccount) {
+    return null;
+  }
 
   return (
     <div className="space-y-6 pb-8">

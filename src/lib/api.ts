@@ -50,18 +50,32 @@ export class ApiError extends Error {
 }
 
 async function apiFetch(input: string, init: RequestInit = {}): Promise<Response> {
+  const buildHeaders = (idToken: string | null): Headers => {
+    const headers = new Headers(init.headers);
+    if (idToken) {
+      headers.set('Authorization', `Bearer ${idToken}`);
+    }
+    if (adminSessionToken) {
+      headers.set('X-Admin-Session', adminSessionToken);
+    }
+    if (typeof init.body === 'string' && !headers.has('Content-Type')) {
+      headers.set('Content-Type', 'application/json');
+    }
+    return headers;
+  };
+
   const idToken = await getFirebaseIdToken(false);
-  const headers = new Headers(init.headers);
-  if (idToken) {
-    headers.set('Authorization', `Bearer ${idToken}`);
+  const res = await fetch(input, { ...init, headers: buildHeaders(idToken) });
+
+  // Automatically refresh an expired Firebase ID token once before failing
+  if (res.status === 401 && idToken) {
+    const refreshedToken = await getFirebaseIdToken(true);
+    if (refreshedToken && refreshedToken !== idToken) {
+      return fetch(input, { ...init, headers: buildHeaders(refreshedToken) });
+    }
   }
-  if (adminSessionToken) {
-    headers.set('X-Admin-Session', adminSessionToken);
-  }
-  if (typeof init.body === 'string' && !headers.has('Content-Type')) {
-    headers.set('Content-Type', 'application/json');
-  }
-  return fetch(input, { ...init, headers });
+
+  return res;
 }
 
 async function parseJson<T>(res: Response): Promise<T> {
@@ -76,7 +90,8 @@ async function parseJson<T>(res: Response): Promise<T> {
       (code === 'ACCOUNT_DISABLED' ||
         code === 'ACCOUNT_REJECTED' ||
         code === 'ACCOUNT_PENDING' ||
-        code === 'ADMIN_LOCKED')
+        code === 'ADMIN_LOCKED' ||
+        code === 'OWNER_ADMIN_REQUIRED')
     ) {
       if (code === 'ADMIN_LOCKED') {
         adminSessionToken = null;

@@ -434,3 +434,63 @@ export const requireAdminUnlocked = (
   req.adminSessionUnlocked = true;
   next();
 };
+
+/**
+ * Strictly requires the primary app owner email (fakheryanbu@gmail.com), approved and active.
+ */
+export const requireOwnerAdmin = (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+): void => {
+  if (
+    !req.dbUser ||
+    !req.dbUser.isOwnerAdmin ||
+    !isOwnerAdminEmail(req.dbUser.email) ||
+    req.dbUser.status !== 'approved' ||
+    !req.dbUser.isActive
+  ) {
+    res.status(403).json({
+      error: 'الإعدادات متاحة فقط لبريد الإدارة الرئيسي للتطبيق (fakheryanbu@gmail.com).',
+      code: 'OWNER_ADMIN_REQUIRED',
+    });
+    return;
+  }
+  next();
+};
+
+/**
+ * Strictly requires BOTH the primary app owner email (fakheryanbu@gmail.com)
+ * AND an active, non-idle Manager Passcode session.
+ */
+export const requireOwnerAdminUnlocked = (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+): void => {
+  if (
+    !req.dbUser ||
+    !req.dbUser.isOwnerAdmin ||
+    !isOwnerAdminEmail(req.dbUser.email) ||
+    req.dbUser.status !== 'approved' ||
+    !req.dbUser.isActive
+  ) {
+    res.status(403).json({
+      error: 'الإعدادات متاحة فقط لبريد الإدارة الرئيسي للتطبيق (fakheryanbu@gmail.com).',
+      code: 'OWNER_ADMIN_REQUIRED',
+    });
+    return;
+  }
+
+  const token = extractAdminSessionHeader(req);
+  if (!verifyAdminSessionToken(token, req.dbUser.id, true)) {
+    res.status(403).json({
+      error: 'وضع المدير مقفل أو انتهت مهلة عدم النشاط. يرجى إدخال الرقم السري للمدير مجددًا.',
+      code: 'ADMIN_LOCKED',
+    });
+    return;
+  }
+
+  req.adminSessionUnlocked = true;
+  next();
+};

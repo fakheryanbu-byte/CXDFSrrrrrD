@@ -38,7 +38,7 @@ interface DeliveryPageProps {
   items: LinenItem[];
   prices: LaundryPrice[];
   nextBatchNumber: number;
-  isAdminAccount: boolean;
+  canOpenSettings: boolean;
   resetSignal?: number;
   onBatchCreated: (batch: BatchRecord, nextBatchNumber: number) => void;
   onOpenWhatsApp: (batch: BatchRecord) => void;
@@ -65,7 +65,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
   items,
   prices,
   nextBatchNumber,
-  isAdminAccount,
+  canOpenSettings,
   resetSignal = 0,
   onBatchCreated,
   onOpenWhatsApp,
@@ -644,7 +644,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
                 {str.noLaundryAlertSuffix}
               </span>
             </div>
-            {isAdminAccount && (
+            {canOpenSettings && (
               <button
                 type="button"
                 onClick={() => onGoToSettings('hotels')}
@@ -798,7 +798,7 @@ export const DeliveryPage: React.FC<DeliveryPageProps> = ({
                 </p>
               </div>
             </div>
-            {isAdminAccount && (
+            {canOpenSettings && (
               <button
                 type="button"
                 onClick={() => onGoToSettings('laundries_prices')}

@@ -30,6 +30,7 @@ import {
   requireAdminUnlocked,
   requireApprovedUser,
   requireFirebaseUser,
+  requireOwnerAdminUnlocked,
   revokeAdminSessionToken,
   revokeAllAdminSessionsForUser,
   timingSafeStringEqual,
@@ -406,7 +407,7 @@ app.post('/api/admin/lock', requireApprovedUser, (req: AuthRequest, res) => {
 app.post(
   '/api/admin/passcode',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       await ensureSeeded();
@@ -500,7 +501,7 @@ app.get('/api/bootstrap', requireApprovedUser, async (req: AuthRequest, res) => 
       db.select().from(items).orderBy(asc(items.sortOrder), asc(items.id)),
       db.select().from(laundryPrices),
       getNextBatchNumber(),
-      user.role === 'admin'
+      user.isOwnerAdmin && isOwnerAdminEmail(user.email)
         ? db
             .select({ id: users.id, email: users.email })
             .from(users)
@@ -570,7 +571,7 @@ app.get('/api/hotels', requireApprovedUser, async (req: AuthRequest, res) => {
   }
 });
 
-app.post('/api/hotels', requireApprovedUser, requireAdminUnlocked, async (req: AuthRequest, res) => {
+app.post('/api/hotels', requireApprovedUser, requireOwnerAdminUnlocked, async (req: AuthRequest, res) => {
   try {
     const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
     const phone =
@@ -625,7 +626,7 @@ app.post('/api/hotels', requireApprovedUser, requireAdminUnlocked, async (req: A
 app.patch(
   '/api/hotels/:id',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       const id = parsePositiveInt(req.params['id']);
@@ -708,7 +709,7 @@ app.patch(
 app.delete(
   '/api/hotels/:id',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       const id = parsePositiveInt(req.params['id']);
@@ -749,7 +750,7 @@ app.get('/api/laundries', requireApprovedUser, async (_req, res) => {
 app.post(
   '/api/laundries',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
@@ -813,7 +814,7 @@ app.post(
 app.patch(
   '/api/laundries/:id',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       const id = parsePositiveInt(req.params['id']);
@@ -885,7 +886,7 @@ app.patch(
 app.delete(
   '/api/laundries/:id',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       const id = parsePositiveInt(req.params['id']);
@@ -935,7 +936,7 @@ app.get('/api/items', requireApprovedUser, async (_req, res) => {
   }
 });
 
-app.post('/api/items', requireApprovedUser, requireAdminUnlocked, async (req: AuthRequest, res) => {
+app.post('/api/items', requireApprovedUser, requireOwnerAdminUnlocked, async (req: AuthRequest, res) => {
   try {
     const nameAr = typeof req.body?.nameAr === 'string' ? req.body.nameAr.trim() : '';
     const nameEn = typeof req.body?.nameEn === 'string' ? req.body.nameEn.trim() : '';
@@ -986,7 +987,7 @@ app.post('/api/items', requireApprovedUser, requireAdminUnlocked, async (req: Au
 app.patch(
   '/api/items/:id',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       const id = parsePositiveInt(req.params['id']);
@@ -1032,7 +1033,7 @@ app.patch(
 app.delete(
   '/api/items/:id',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       const id = parsePositiveInt(req.params['id']);
@@ -1072,7 +1073,7 @@ app.delete(
 app.put(
   '/api/prices',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       const rawUpdates = Array.isArray(req.body?.updates) ? req.body.updates : [req.body];
@@ -2228,7 +2229,7 @@ app.get(
 app.patch(
   '/api/settings',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       await ensureSeeded();
@@ -2278,7 +2279,7 @@ app.patch(
   },
 );
 
-app.get('/api/users', requireApprovedUser, requireAdminUnlocked, async (_req, res) => {
+app.get('/api/users', requireApprovedUser, requireOwnerAdminUnlocked, async (_req, res) => {
   try {
     const list = await hydrateUsersList();
     res.json({ users: list });
@@ -2290,7 +2291,7 @@ app.get('/api/users', requireApprovedUser, requireAdminUnlocked, async (_req, re
 app.post(
   '/api/users/:id/approve',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       const actor = req.dbUser!;
@@ -2371,7 +2372,7 @@ app.post(
 app.post(
   '/api/users/:id/reject',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       const actor = req.dbUser!;
@@ -2426,7 +2427,7 @@ app.post(
 app.patch(
   '/api/users/:id',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       const actor = req.dbUser!;
@@ -2576,7 +2577,7 @@ app.patch(
 app.delete(
   '/api/users/:id',
   requireApprovedUser,
-  requireAdminUnlocked,
+  requireOwnerAdminUnlocked,
   async (req: AuthRequest, res) => {
     try {
       const actor = req.dbUser!;

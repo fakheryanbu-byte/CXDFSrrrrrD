@@ -55,6 +55,17 @@ const PINNED_HOTEL_STORAGE_KEY = 'fakhr_yanbu_selected_hotel_id';
 const WORKSPACE_STORAGE_KEY = 'fakhr_yanbu_workspace';
 const AUTO_REFRESH_MS = 30_000;
 const MANAGER_IDLE_LOCK_MS = 5 * 60 * 1000;
+const OWNER_ADMIN_EMAIL = 'fakheryanbu@gmail.com';
+
+function isOwnerAdminUser(user: AppUser | null | undefined): boolean {
+  return Boolean(
+    user &&
+      user.status === 'approved' &&
+      user.isActive &&
+      user.isOwnerAdmin &&
+      user.email.trim().toLowerCase() === OWNER_ADMIN_EMAIL,
+  );
+}
 
 const LANG_OPTIONS: Array<{ code: AppLang; label: string }> = [
   { code: 'ar', label: 'عربي' },
@@ -91,6 +102,7 @@ export default function App() {
   // Two-layer Manager Mode: requires approved admin Google account + unlocked passcode session
   const [isAdminUnlocked, setIsAdminUnlocked] = useState(false);
   const [showAdminUnlock, setShowAdminUnlock] = useState(false);
+  const [unlockIntent, setUnlockIntent] = useState<'settings' | 'action'>('action');
   const [pendingSettingsTab, setPendingSettingsTab] = useState<SettingsTabKey>('hotels');
   const [pendingUsersCount, setPendingUsersCount] = useState(0);
 
@@ -219,7 +231,7 @@ export default function App() {
         setItems(boot.items);
         setPrices(boot.prices);
         setNextBatchNumber(boot.nextBatchNumber);
-        setPendingUsersCount(boot.pendingUsersCount ?? 0);
+        setPendingUsersCount(isOwnerAdminUser(boot.user) ? (boot.pendingUsersCount ?? 0) : 0);
         setIsAdminUnlocked(Boolean(boot.isAdminSessionUnlocked) && boot.user.role === 'admin');
         setBatches(allBatches);
         setDataError(null);
@@ -309,6 +321,11 @@ export default function App() {
         setRestaurantSettingsOpen(false);
         return;
       }
+      if (code === 'OWNER_ADMIN_REQUIRED') {
+        setLaundryPage((curr) => (curr === 'settings' ? 'delivery' : curr));
+        setRestaurantSettingsOpen(false);
+        return;
+      }
       if (
         code === 'ACCOUNT_DISABLED' ||
         code === 'ACCOUNT_REJECTED' ||
@@ -324,6 +341,7 @@ export default function App() {
 
   const isApproved = Boolean(dbUser && dbUser.status === 'approved' && dbUser.isActive);
   const isAdminAccount = Boolean(isApproved && dbUser?.role === 'admin');
+  const isOwnerAdmin = isOwnerAdminUser(dbUser);
 
   // Auto-refresh data silently every 30s and when returning to app tab (without clearing user inputs)
   useEffect(() => {
@@ -394,7 +412,7 @@ export default function App() {
 
   const requestOpenSettings = useCallback(
     (tab: SettingsTabKey = 'hotels') => {
-      if (!isAdminAccount) return;
+      if (!isOwnerAdmin) return;
       if (isAdminUnlocked) {
         setSettingsTab(tab);
         if (workspace === 'restaurant') {
@@ -403,12 +421,19 @@ export default function App() {
           setLaundryPage('settings');
         }
       } else {
+        setUnlockIntent('settings');
         setPendingSettingsTab(tab);
         setShowAdminUnlock(true);
       }
     },
-    [isAdminAccount, isAdminUnlocked, workspace],
+    [isOwnerAdmin, isAdminUnlocked, workspace],
   );
+
+  const requestActionUnlock = useCallback(() => {
+    if (!isAdminAccount) return;
+    setUnlockIntent('action');
+    setShowAdminUnlock(true);
+  }, [isAdminAccount]);
 
   const handleAdminUnlocked = useCallback(
     (token: string, adminUser: AppUser) => {
@@ -416,15 +441,18 @@ export default function App() {
       setDbUser(adminUser);
       setIsAdminUnlocked(true);
       setShowAdminUnlock(false);
-      setSettingsTab(pendingSettingsTab);
-      if (workspace === 'restaurant') {
-        setRestaurantSettingsOpen(true);
-      } else {
-        setLaundryPage('settings');
+      if (unlockIntent === 'settings' && isOwnerAdminUser(adminUser)) {
+        setSettingsTab(pendingSettingsTab);
+        if (workspace === 'restaurant') {
+          setRestaurantSettingsOpen(true);
+        } else {
+          setLaundryPage('settings');
+        }
       }
+      setUnlockIntent('action');
       void loadAllData({ silent: true });
     },
-    [pendingSettingsTab, loadAllData, workspace],
+    [unlockIntent, pendingSettingsTab, loadAllData, workspace],
   );
 
   const handleBatchCreated = (batch: BatchRecord, nextNum: number) => {
@@ -550,6 +578,7 @@ export default function App() {
     key: LaundryPageKey;
     label: string;
     adminOnly?: boolean;
+    ownerOnly?: boolean;
     badge?: number;
   }> = [
     { key: 'delivery', label: str.navDelivery },
@@ -559,11 +588,13 @@ export default function App() {
     {
       key: 'settings',
       label: str.navSettings,
-      adminOnly: true,
-      badge: pendingUsersCount > 0 ? pendingUsersCount : undefined,
+      ownerOnly: true,
+      badge: isOwnerAdmin && pendingUsersCount > 0 ? pendingUsersCount : undefined,
     },
   ];
-  const laundryDesktopNav = allLaundryDesktopNav.filter((item) => !item.adminOnly || isAdminAccount);
+  const laundryDesktopNav = allLaundryDesktopNav.filter(
+    (item) => (!item.adminOnly || isAdminAccount) && (!item.ownerOnly || isOwnerAdmin),
+  );
 
   const laundryMobileTabs: Array<{
     key: LaundryPageKey;
@@ -602,7 +633,7 @@ export default function App() {
   ];
 
   const isSettingsShown =
-    isAdminAccount &&
+    isOwnerAdmin &&
     isAdminUnlocked &&
     (isRestaurant ? restaurantSettingsOpen : laundryPage === 'settings');
 
@@ -659,7 +690,7 @@ export default function App() {
                   </button>
                 );
               })}
-              {isAdminAccount && (
+              {isOwnerAdmin && (
                 <button
                   type="button"
                   onClick={() => requestOpenSettings(pendingUsersCount > 0 ? 'users' : 'hotels')}
@@ -839,7 +870,7 @@ export default function App() {
             })}
           </div>
 
-          {isAdminAccount && (
+          {isOwnerAdmin && (
             <button
               type="button"
               onClick={() => requestOpenSettings(pendingUsersCount > 0 ? 'users' : 'hotels')}
@@ -910,7 +941,7 @@ export default function App() {
                 items={items}
                 prices={prices}
                 nextBatchNumber={nextBatchNumber}
-                isAdminAccount={isAdminAccount}
+                canOpenSettings={isOwnerAdmin}
                 resetSignal={deliveryResetSignal}
                 onBatchCreated={handleBatchCreated}
                 onOpenWhatsApp={(b) => setWhatsAppBatch(b)}
@@ -925,7 +956,7 @@ export default function App() {
                 initialBatchId={receivingBatchId}
                 isAdminAccount={isAdminAccount}
                 isAdminUnlocked={isAdminUnlocked}
-                onRequestUnlock={() => setShowAdminUnlock(true)}
+                onRequestUnlock={requestActionUnlock}
                 onBatchUpdated={handleBatchUpdated}
                 onOpenWhatsApp={(b) => setWhatsAppBatch(b)}
               />
@@ -939,7 +970,7 @@ export default function App() {
                 laundries={laundries}
                 isAdminAccount={isAdminAccount}
                 isAdminUnlocked={isAdminUnlocked}
-                onRequestUnlock={() => setShowAdminUnlock(true)}
+                onRequestUnlock={requestActionUnlock}
                 onGoToReceiving={(batchId) => {
                   setReceivingBatchId(batchId);
                   setLaundryPage('receiving');
@@ -1057,13 +1088,13 @@ export default function App() {
         lang={lang}
         batch={whatsAppBatch}
         hotelName={whatsAppBatch?.hotelName || hotelSettings.hotelName}
-        isAdmin={isAdminUnlocked}
+        isAdmin={isOwnerAdmin && isAdminUnlocked}
         onClose={() => setWhatsAppBatch(null)}
         onSent={() => {
           setWhatsAppBatch(null);
           goToDeliveryHome();
         }}
-        onSavePhone={isAdminUnlocked ? handleSaveLaundryPhone : undefined}
+        onSavePhone={isOwnerAdmin && isAdminUnlocked ? handleSaveLaundryPhone : undefined}
       />
     </div>
   );
