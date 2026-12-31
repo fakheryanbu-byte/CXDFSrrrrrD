@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#FCF5F0"/>
+  <circle cx="120" cy="122" r="88" fill="#F4E3D7"/>
+  <!-- Shadow -->
+  <ellipse cx="120" cy="186" rx="72" ry="13" fill="#DEC7B6"/>
+  <!-- Copper Cezve / Kanaka Handle -->
+  <path d="M152 104L202 80" stroke="#472D20" stroke-width="9" stroke-linecap="round"/>
+  <!-- Copper Cezve Body (Right/Back) -->
+  <path d="M114 96H156L164 166C164 174 156 180 144 180H124C112 180 104 174 104 166L114 96Z" fill="#C97343" stroke="#8C4420" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M122 112L118 164" stroke="#E9A377" stroke-width="5" stroke-linecap="round"/>
+  <!-- Saucer (Front Left) -->
+  <ellipse cx="90" cy="182" rx="44" ry="10" fill="#FFFFFF" stroke="#C4D7F2" stroke-width="2.5"/>
+  <!-- Porcelain Cup Handle -->
+  <path d="M118 144C130 144 132 162 118 164" stroke="#1B4D9E" stroke-width="5" stroke-linecap="round"/>
+  <!-- Porcelain Turkish Coffee Cup -->
+  <path d="M58 134H122L116 174C114 180 106 184 90 184C74 184 66 180 64 174L58 134Z" fill="#FFFFFF" stroke="#1B4D9E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Pattern Band -->
+  <path d="M62 154H118" stroke="#1B4D9E" stroke-width="3" stroke-dasharray="6 4"/>
+  <!-- Frothy Rich Turkish Coffee Top -->
+  <ellipse cx="90" cy="134" rx="32" ry="9" fill="#4B2816"/>
+  <ellipse cx="90" cy="134" rx="26" ry="6.5" fill="#784426"/>
+  <ellipse cx="86" cy="133" rx="12" ry="3" fill="#A66B43"/>
+  <!-- Steam -->
+  <path d="M78 114C74 104 82 96 78 86" stroke="#A6765C" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <path d="M98 110C94 100 102 92 98 82" stroke="#A6765C" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+</svg>

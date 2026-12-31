@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#FEF6F0"/>
+  <circle cx="120" cy="122" r="88" fill="#FAE6D8"/>
+  <!-- Saucer -->
+  <ellipse cx="120" cy="186" rx="64" ry="13" fill="#DEC4B2"/>
+  <ellipse cx="120" cy="182" rx="60" ry="11" fill="#FFFFFF" stroke="#C4D7F2" stroke-width="2.5"/>
+  <!-- Glass Handle -->
+  <path d="M150 112C170 112 172 146 148 152" stroke="#9DBCE4" stroke-width="7" stroke-linecap="round"/>
+  <!-- Traditional Tea Glass (Istikan) -->
+  <path d="M84 88H156L148 130L152 168C152 176 140 182 120 182C100 182 88 176 88 168L92 130L84 88Z" fill="#FFFFFF" fill-opacity="0.7" stroke="#6E99CE" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Glowing Amber Ruby Tea Fill -->
+  <path d="M90 106H150L144 132L147 166C147 172 136 177 120 177C104 177 93 172 93 166L96 132L90 106Z" fill="#C4411C"/>
+  <path d="M94 114H146L142 136L144 162C144 168 134 172 120 172C106 172 96 168 96 162L98 136L94 114Z" fill="#DA5826"/>
+  <ellipse cx="120" cy="106" rx="30" ry="7" fill="#E67A3C"/>
+  <!-- Glass Specular Highlight -->
+  <path d="M98 100L102 162" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>
+  <!-- Fresh Mint Leaf on Rim -->
+  <path d="M138 92C142 78 158 74 166 80C162 94 148 98 138 92Z" fill="#3B9E55" stroke="#24733A" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M140 90L158 82" stroke="#8BE09F" stroke-width="2" stroke-linecap="round"/>
+  <!-- Steam -->
+  <path d="M108 72C104 62 112 54 108 44" stroke="#C98A68" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M128 68C124 58 132 50 128 40" stroke="#C98A68" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#FDF8EE"/>
+  <circle cx="120" cy="122" r="88" fill="#F6E9CE"/>
+  <!-- Ground Shadow -->
+  <ellipse cx="118" cy="186" rx="74" ry="13" fill="#E3D0AC"/>
+  <!-- Arabic Dallah Handle (Right) -->
+  <path d="M126 98C152 94 156 124 142 146C136 154 128 156 122 156" stroke="#B98324" stroke-width="8" stroke-linecap="round"/>
+  <!-- Arabic Dallah Spout (Left) -->
+  <path d="M84 114C66 112 52 98 44 82C42 78 46 74 52 78C64 88 74 96 88 100" fill="#D9A33A" stroke="#A6721B" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Dallah Body -->
+  <path d="M90 88H122L128 112C138 124 140 144 132 162C127 173 120 182 106 182C92 182 85 173 80 162C72 144 74 124 84 112L90 88Z" fill="#E8B84B" stroke="#A6721B" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Dallah Highlight -->
+  <path d="M94 118C88 132 88 152 94 166" stroke="#FCE39A" stroke-width="5" stroke-linecap="round"/>
+  <!-- Dallah Lid & Finial -->
+  <path d="M86 88C90 70 122 70 126 88H86Z" fill="#D9A33A" stroke="#A6721B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M106 72V56" stroke="#A6721B" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="106" cy="54" r="5" fill="#E8B84B" stroke="#A6721B" stroke-width="2.5"/>
+  <!-- Decorative Waist Band -->
+  <path d="M86 112H126" stroke="#A6721B" stroke-width="3.5"/>
+  <!-- Finjan Coffee Cup (Bottom Right) -->
+  <path d="M148 148H188L182 178C180 183 175 186 168 186C161 186 156 183 154 178L148 148Z" fill="#FFFFFF" stroke="#1B4D9E" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="168" cy="148" rx="20" ry="6" fill="#C7922E"/>
+  <path d="M153 162H183" stroke="#D9A33A" stroke-width="3.5"/>
+  <!-- Dates Dish (Front Left) -->
+  <ellipse cx="72" cy="176" rx="26" ry="10" fill="#FFFFFF" stroke="#C9B28A" stroke-width="2.5"/>
+  <ellipse cx="64" cy="174" rx="8" ry="5" transform="rotate(-15 64 174)" fill="#6B3719"/>
+  <ellipse cx="78" cy="173" rx="8" ry="5" transform="rotate(15 78 173)" fill="#854520"/>
+  <ellipse cx="71" cy="168" rx="7.5" ry="4.5" fill="#5A2B11"/>
+</svg>

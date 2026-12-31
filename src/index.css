@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* Self-hosted IBM Plex Sans Arabic fonts bundled from Google Drive for all devices */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('/fonts/IBMPlexSansArabic-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('/fonts/IBMPlexSansArabic-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('/fonts/IBMPlexSansArabic-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('/fonts/IBMPlexSansArabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('/fonts/IBMPlexSansArabic-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('/fonts/IBMPlexSansArabic-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('/fonts/IBMPlexSansArabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'IBM Plex Sans Arabic', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Sans Arabic', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+:root {
+  --app-font: 'IBM Plex Sans Arabic', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --invoice-blue: #1B4D9E;
+  --invoice-blue-dark: #153D7E;
+  --invoice-ink: #14346B;
+  --invoice-muted: #4A6691;
+  --invoice-border: #C4D7F2;
+  --invoice-border-strong: #1B4D9E;
+  --invoice-surface: #FFFFFF;
+  --invoice-canvas: #F4F8FD;
+  --invoice-tint: #EBF3FC;
+  --invoice-red: #C9332B;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--app-font);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--invoice-ink);
+    background-color: var(--invoice-canvas);
+  }
+
+  *,
+  *::before,
+  *::after,
+  button,
+  input,
+  select,
+  textarea,
+  option,
+  optgroup {
+    font-family: inherit;
+  }
+
+  html[dir='rtl'],
+  html[dir='rtl'] * {
+    letter-spacing: 0 !important;
+  }
+
+  .font-num {
+    font-family: var(--app-font);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  input[type='number'],
+  input[type='date'],
+  input[type='month'],
+  input[type='tel'] {
+    font-family: var(--app-font);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Classic blue-and-white invoice sheet framing */
+.invoice-sheet {
+  background-color: #ffffff;
+  border: 1.5px solid #1B4D9E;
+  box-shadow: 0 2px 10px rgba(27, 77, 158, 0.07);
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    font-family: var(--app-font) !important;
+    background: #ffffff !important;
+    color: #14346B !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

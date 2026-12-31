@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#FDF6EC"/>
+  <circle cx="120" cy="126" r="88" fill="#F6E7D1"/>
+  <!-- Warm Pita Bread behind bowl -->
+  <path d="M148 56C174 52 198 68 202 92C205 112 190 128 168 128L142 98L148 56Z" fill="#E6B673" stroke="#B67C3A" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="172" cy="80" r="4" fill="#C98F49"/>
+  <circle cx="186" cy="96" r="3.5" fill="#C98F49"/>
+  <circle cx="164" cy="98" r="3" fill="#C98F49"/>
+  <!-- Bowl shadow -->
+  <ellipse cx="116" cy="186" rx="68" ry="14" fill="#DFCAAE"/>
+  <!-- Clay Bowl Outer -->
+  <path d="M44 122C44 166 76 186 116 186C156 186 188 166 188 122H44Z" fill="#C56D3B"/>
+  <path d="M52 134C56 164 82 178 116 178C150 178 176 164 180 134" stroke="#A65326" stroke-width="5" stroke-linecap="round"/>
+  <!-- Bowl Rim -->
+  <ellipse cx="116" cy="122" rx="72" ry="26" fill="#E08B58" stroke="#9B4A21" stroke-width="4"/>
+  <!-- Foul Medames Base -->
+  <ellipse cx="116" cy="122" rx="62" ry="20" fill="#7D4927"/>
+  <!-- Mashed Fava Beans Texture -->
+  <ellipse cx="86" cy="120" rx="14" ry="7" fill="#63361A"/>
+  <ellipse cx="112" cy="128" rx="16" ry="7" fill="#63361A"/>
+  <ellipse cx="144" cy="121" rx="15" ry="7" fill="#63361A"/>
+  <ellipse cx="102" cy="113" rx="12" ry="5.5" fill="#925831"/>
+  <ellipse cx="134" cy="114" rx="11" ry="5" fill="#925831"/>
+  <!-- Golden Olive Oil Pool -->
+  <ellipse cx="116" cy="121" rx="34" ry="10" fill="#D9A726" opacity="0.88"/>
+  <ellipse cx="112" cy="119" rx="18" ry="4.5" fill="#F0C94D" opacity="0.9"/>
+  <!-- Diced Tomatoes -->
+  <rect x="92" y="114" width="9" height="8" rx="2.5" fill="#D94534"/>
+  <rect x="128" y="116" width="9" height="8" rx="2.5" fill="#D94534"/>
+  <rect x="112" y="124" width="8" height="7" rx="2" fill="#E55B46"/>
+  <!-- Fresh Parsley Leaves -->
+  <circle cx="108" cy="116" r="5" fill="#3D9956"/>
+  <circle cx="116" cy="113" r="5.5" fill="#2E7D44"/>
+  <circle cx="123" cy="119" r="4.5" fill="#4BAE66"/>
+  <circle cx="100" cy="124" r="4" fill="#3D9956"/>
+  <!-- Lemon Wedge -->
+  <path d="M56 154C56 140 72 132 88 140L72 164C62 163 56 159 56 154Z" fill="#F4CE44" stroke="#C89B19" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M62 152C64 144 73 140 82 143L71 159C65 158 62 155 62 152Z" fill="#FCE78A"/>
+  <!-- Gentle Steam -->
+  <path d="M96 86C92 76 100 68 96 58" stroke="#C58B58" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M118 82C114 72 122 64 118 54" stroke="#C58B58" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+</svg>

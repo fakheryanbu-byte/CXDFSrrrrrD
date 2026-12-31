@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#FEF8EC"/>
+  <circle cx="120" cy="122" r="88" fill="#FDEBD0"/>
+  <!-- Straw -->
+  <path d="M138 82L162 42L182 48" stroke="#1B4D9E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Orange Slice on Rim -->
+  <circle cx="84" cy="84" r="24" fill="#F5931E" stroke="#D96B0B" stroke-width="3"/>
+  <circle cx="84" cy="84" r="18" fill="#FCD066"/>
+  <path d="M84 68V100M68 84H100M73 73L95 95M95 73L73 95" stroke="#F5931E" stroke-width="2"/>
+  <!-- Shadow -->
+  <ellipse cx="120" cy="192" rx="46" ry="10" fill="#E6CFA8"/>
+  <!-- Tall Chilled Glass -->
+  <path d="M78 82H162L152 184C151 190 140 194 120 194C100 194 89 190 88 184L78 82Z" fill="#FFFFFF" fill-opacity="0.78" stroke="#7AA5D8" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Vibrant Orange Juice Fill -->
+  <path d="M84 102H156L148 180C147 185 138 188 120 188C102 188 93 185 92 180L84 102Z" fill="#F58C1C"/>
+  <path d="M88 112H152L145 176C144 180 136 184 120 184C104 184 96 180 95 176L88 112Z" fill="#FFA73B"/>
+  <ellipse cx="120" cy="102" rx="36" ry="8" fill="#FFC366"/>
+  <!-- Ice Cubes -->
+  <rect x="98" y="114" width="18" height="18" rx="4" transform="rotate(-12 98 114)" fill="#FFE6B3" opacity="0.7"/>
+  <rect x="122" y="124" width="18" height="18" rx="4" transform="rotate(14 122 124)" fill="#FFE6B3" opacity="0.65"/>
+  <!-- Glass Highlight -->
+  <path d="M94 98L100 176" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+</svg>

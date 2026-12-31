@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#FBF7EF"/>
+  <circle cx="120" cy="122" r="88" fill="#F2E7D3"/>
+  <!-- Saucer -->
+  <ellipse cx="118" cy="182" rx="68" ry="14" fill="#DACAB0"/>
+  <ellipse cx="118" cy="178" rx="64" ry="12" fill="#FFFFFF" stroke="#D1DFEE" stroke-width="2.5"/>
+  <!-- Cup Handle -->
+  <path d="M160 112C182 112 184 148 158 154" stroke="#1B4D9E" stroke-width="9" stroke-linecap="round"/>
+  <!-- Glazed Karak / Milk Tea Cup -->
+  <path d="M68 98H166L160 156C158 170 142 180 117 180C92 180 76 170 74 156L68 98Z" fill="#FFFFFF" stroke="#1B4D9E" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Subtle Gold Accent Line -->
+  <path d="M72 138H162" stroke="#D9A33A" stroke-width="4"/>
+  <!-- Creamy Karak / Milk Tea Surface -->
+  <ellipse cx="117" cy="98" rx="49" ry="14" fill="#C98A4B" stroke="#1B4D9E" stroke-width="3.5"/>
+  <ellipse cx="117" cy="98" rx="41" ry="10" fill="#DFAA70"/>
+  <path d="M94 98C104 94 128 94 138 98" stroke="#F6DEC0" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Green Cardamom Pods on Saucer -->
+  <ellipse cx="74" cy="180" rx="9" ry="5" transform="rotate(-18 74 180)" fill="#6CA153" stroke="#3F702B" stroke-width="2"/>
+  <ellipse cx="88" cy="185" rx="8" ry="4.5" transform="rotate(15 88 185)" fill="#7EB562" stroke="#3F702B" stroke-width="2"/>
+  <!-- Steam -->
+  <path d="M104 72C100 62 108 54 104 44" stroke="#B5936B" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M128 68C124 58 132 50 128 40" stroke="#B5936B" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+</svg>

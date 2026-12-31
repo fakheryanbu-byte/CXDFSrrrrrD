@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#FCF5EE"/>
+  <circle cx="120" cy="122" r="88" fill="#F5E4D3"/>
+  <!-- Platter Shadow -->
+  <ellipse cx="120" cy="176" rx="82" ry="18" fill="#DFC7B0"/>
+  <!-- Main Ceramic Serving Platter -->
+  <ellipse cx="120" cy="166" rx="82" ry="26" fill="#FFFFFF" stroke="#1B4D9E" stroke-width="4"/>
+  <ellipse cx="120" cy="162" rx="70" ry="18" fill="#F4F8FD"/>
+  <!-- Spiced Rice Mound -->
+  <path d="M62 162C68 118 94 102 120 102C146 102 172 118 178 162H62Z" fill="#F0C26B" stroke="#CC8F2E" stroke-width="3"/>
+  <!-- Roasted Herb Chicken / Grill Piece -->
+  <path d="M84 146C88 122 116 112 142 120C156 124 164 138 156 150C148 160 90 160 84 146Z" fill="#B85A28" stroke="#853A14" stroke-width="3"/>
+  <path d="M102 132L118 144M120 128L136 142M136 130L148 140" stroke="#7A3110" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Lemon & Herbs -->
+  <circle cx="76" cy="158" r="10" fill="#F4CE44" stroke="#C89B19" stroke-width="2"/>
+  <circle cx="164" cy="158" r="9" fill="#E04635"/>
+  <circle cx="116" cy="112" r="5" fill="#3B9E55"/>
+  <circle cx="124" cy="116" r="4.5" fill="#2E7D44"/>
+  <!-- Steam -->
+  <path d="M104 88C100 78 108 70 104 60" stroke="#C48F64" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M132 84C128 74 136 66 132 56" stroke="#C48F64" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+</svg>

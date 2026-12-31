@@ -1,0 +1,6 @@
+{
+  "name": "نظام تسليم واستلام المفارش للمغسلة - فندق فخر ينبع",
+  "description": "نظام عربي متكامل للجوال لإدارة تسليم واستلام مفارش فندق فخر ينبع للمغاسل، وحساب الأسعار والنواقص والتوالف والتقارير الشهرية.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#F5F8FD"/>
+  <circle cx="120" cy="124" r="88" fill="#E4EEFA"/>
+  <!-- Plate -->
+  <ellipse cx="120" cy="176" rx="76" ry="18" fill="#CBDDF3"/>
+  <ellipse cx="120" cy="172" rx="70" ry="14" fill="#FFFFFF"/>
+  <!-- Back Toast Triangle -->
+  <path d="M52 152L116 66C122 58 134 58 140 66L194 148C198 154 194 162 186 162H60C52 162 48 158 52 152Z" fill="#B97637"/>
+  <path d="M62 152L118 76C122 70 130 70 134 76L184 152H62Z" fill="#F3D6A4"/>
+  <!-- Lettuce Layer -->
+  <path d="M52 148C66 138 80 152 94 142C108 132 122 150 138 140C152 132 168 148 186 142V156H52V148Z" fill="#4BAE61"/>
+  <!-- Tomato Layer -->
+  <rect x="64" y="138" width="112" height="10" rx="5" fill="#E04B3A"/>
+  <!-- Fluffy Egg Filling -->
+  <path d="M62 128C78 118 96 130 116 122C136 114 156 128 176 124C182 123 184 136 176 138H64C56 138 56 131 62 128Z" fill="#FBD14B"/>
+  <path d="M74 128C90 122 108 132 128 126C146 120 162 130 172 128" stroke="#E5A91D" stroke-width="3" stroke-linecap="round"/>
+  <!-- Front Toast Triangle -->
+  <path d="M46 134L108 62C115 54 127 54 134 62L192 134C196 140 192 148 184 148H54C46 148 42 140 46 134Z" fill="#C7823F"/>
+  <path d="M58 136L112 72C116 67 124 67 128 72L180 136H58Z" fill="#F8E2BA"/>
+  <!-- Toasted Grill Lines -->
+  <path d="M88 104L110 126" stroke="#D39652" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M110 92L138 122" stroke="#D39652" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M132 100L154 124" stroke="#D39652" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+</svg>

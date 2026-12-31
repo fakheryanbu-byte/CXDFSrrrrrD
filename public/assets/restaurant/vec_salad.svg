@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#F1F8F3"/>
+  <circle cx="120" cy="122" r="88" fill="#DFF0E4"/>
+  <!-- Shadow -->
+  <ellipse cx="120" cy="184" rx="68" ry="13" fill="#C4DEC9"/>
+  <!-- Crisp Lettuce Leaves -->
+  <circle cx="80" cy="112" r="24" fill="#4DB363"/>
+  <circle cx="116" cy="96" r="28" fill="#3C9C52"/>
+  <circle cx="154" cy="110" r="24" fill="#59C26F"/>
+  <circle cx="96" cy="116" r="22" fill="#6ED182"/>
+  <circle cx="138" cy="116" r="22" fill="#46A85C"/>
+  <!-- Cucumber & Tomato Toppings -->
+  <circle cx="94" cy="100" r="10" fill="#2E7D44"/>
+  <circle cx="94" cy="100" r="6" fill="#B5EBBF"/>
+  <circle cx="140" cy="98" r="10" fill="#E04635"/>
+  <circle cx="137" cy="95" r="3" fill="#F9A196"/>
+  <circle cx="116" cy="112" r="10" fill="#E04635"/>
+  <circle cx="113" cy="109" r="3" fill="#F9A196"/>
+  <rect x="116" y="88" width="12" height="12" rx="3" transform="rotate(15 116 88)" fill="#FFFDF6" stroke="#DCE7F3" stroke-width="2"/>
+  <!-- Ceramic Salad Bowl -->
+  <path d="M46 122H194C190 164 162 184 120 184C78 184 50 164 46 122Z" fill="#FFFFFF" stroke="#1B4D9E" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M56 144H184" stroke="#EBF3FC" stroke-width="8" stroke-linecap="round"/>
+</svg>

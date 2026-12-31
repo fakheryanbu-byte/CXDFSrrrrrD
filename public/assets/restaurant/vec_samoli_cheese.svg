@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#F4F8FD"/>
+  <circle cx="120" cy="122" r="88" fill="#E3EEF9"/>
+  <!-- Shadow -->
+  <ellipse cx="122" cy="168" rx="74" ry="15" fill="#C7D9EE"/>
+  <!-- Samoli Roll Bottom Half -->
+  <rect x="40" y="114" width="160" height="46" rx="23" transform="rotate(-10 120 137)" fill="#C9833D"/>
+  <rect x="44" y="110" width="152" height="36" rx="18" transform="rotate(-10 120 128)" fill="#F5DFB5"/>
+  <!-- Creamy White Cheese Spread -->
+  <path d="M54 120C74 106 106 112 134 104C160 96 178 96 188 100L188 114L60 136L54 120Z" fill="#FFFFFF" stroke="#DDE7F4" stroke-width="2"/>
+  <!-- Melted Golden Cheddar Cheese Triangles -->
+  <path d="M72 116L94 134L114 110Z" fill="#F9BD2E" stroke="#DC9714" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M114 108L138 128L158 102Z" fill="#F9BD2E" stroke="#DC9714" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M150 102L172 120L186 96Z" fill="#F9BD2E" stroke="#DC9714" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Samoli Roll Top Crust -->
+  <path d="M44 106C54 78 106 66 154 68C178 69 194 82 194 96C194 104 184 106 168 108L64 126C48 128 38 120 44 106Z" fill="#E39D4D" stroke="#B66F28" stroke-width="3.5"/>
+  <!-- Bread Score Marks -->
+  <path d="M84 82C92 86 96 94 98 102" stroke="#B66F28" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M118 76C126 80 130 88 132 96" stroke="#B66F28" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M150 76C158 80 162 86 164 94" stroke="#B66F28" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Sesame Seeds -->
+  <ellipse cx="76" cy="96" rx="3" ry="1.8" transform="rotate(-15 76 96)" fill="#FFF4D6"/>
+  <ellipse cx="108" cy="90" rx="3" ry="1.8" transform="rotate(15 108 90)" fill="#FFF4D6"/>
+  <ellipse cx="142" cy="86" rx="3" ry="1.8" transform="rotate(-10 142 86)" fill="#FFF4D6"/>
+  <ellipse cx="172" cy="88" rx="3" ry="1.8" transform="rotate(20 172 88)" fill="#FFF4D6"/>
+</svg>

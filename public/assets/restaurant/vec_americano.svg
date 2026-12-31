@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#F4F7FC"/>
+  <circle cx="120" cy="122" r="88" fill="#E3ECF9"/>
+  <!-- Shadow -->
+  <ellipse cx="116" cy="186" rx="58" ry="12" fill="#C6D6EC"/>
+  <!-- Mug Handle -->
+  <path d="M162 108C186 108 190 150 162 156" stroke="#1B4D9E" stroke-width="10" stroke-linecap="round"/>
+  <!-- Modern Ceramic Mug -->
+  <path d="M64 96H168V154C168 174 152 186 116 186C80 186 64 174 64 154V96Z" fill="#FFFFFF" stroke="#1B4D9E" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Subtle Mug Band -->
+  <rect x="66" y="130" width="100" height="22" fill="#EBF3FC"/>
+  <!-- Coffee Bean Emblem on Mug -->
+  <ellipse cx="116" cy="141" rx="8" ry="11" transform="rotate(20 116 141)" fill="#4D2915"/>
+  <path d="M119 132C115 138 117 144 113 150" stroke="#EBF3FC" stroke-width="2" stroke-linecap="round"/>
+  <!-- Deep Roasted Americano Surface -->
+  <ellipse cx="116" cy="96" rx="52" ry="14" fill="#2F180D" stroke="#1B4D9E" stroke-width="3.5"/>
+  <ellipse cx="116" cy="96" rx="44" ry="10" fill="#4B2714"/>
+  <path d="M90 95C102 91 124 91 138 95" stroke="#855132" stroke-width="3" stroke-linecap="round"/>
+  <!-- Rising Steam -->
+  <path d="M98 72C94 60 104 52 98 42" stroke="#6E8AB3" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M118 68C114 56 124 48 118 38" stroke="#6E8AB3" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M138 72C134 60 144 52 138 42" stroke="#6E8AB3" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+</svg>

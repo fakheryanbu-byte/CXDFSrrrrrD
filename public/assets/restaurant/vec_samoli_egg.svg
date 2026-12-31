@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#FEF9EE"/>
+  <circle cx="120" cy="122" r="88" fill="#FAECD1"/>
+  <!-- Shadow -->
+  <ellipse cx="122" cy="168" rx="74" ry="15" fill="#E6D2AE"/>
+  <!-- Samoli Roll Bottom Half -->
+  <rect x="40" y="114" width="160" height="46" rx="23" transform="rotate(-10 120 137)" fill="#C9833D"/>
+  <rect x="44" y="110" width="152" height="36" rx="18" transform="rotate(-10 120 128)" fill="#F3D6A4"/>
+  <!-- Fresh Greens inside roll -->
+  <path d="M56 124C70 112 88 124 104 112C120 102 138 114 156 104C170 96 182 106 188 100L192 114L60 136L56 124Z" fill="#4BAE61"/>
+  <!-- Folded Fluffy Omelette Egg Filling -->
+  <path d="M52 118C68 100 94 114 114 98C134 86 162 100 184 90C192 86 196 104 186 110L62 132C50 134 46 124 52 118Z" fill="#FBD14B" stroke="#E0A518" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="96" cy="112" r="3.5" fill="#3D9956"/>
+  <circle cx="136" cy="102" r="3.5" fill="#D94534"/>
+  <circle cx="158" cy="102" r="3" fill="#3D9956"/>
+  <!-- Samoli Roll Top Crust -->
+  <path d="M44 106C54 78 106 66 154 68C178 69 194 82 194 96C194 104 184 106 168 108L64 126C48 128 38 120 44 106Z" fill="#E39D4D" stroke="#B66F28" stroke-width="3.5"/>
+  <!-- Bread Score Marks -->
+  <path d="M84 82C92 86 96 94 98 102" stroke="#B66F28" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M118 76C126 80 130 88 132 96" stroke="#B66F28" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M150 76C158 80 162 86 164 94" stroke="#B66F28" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Sesame Seeds -->
+  <ellipse cx="76" cy="96" rx="3" ry="1.8" transform="rotate(-15 76 96)" fill="#FFF4D6"/>
+  <ellipse cx="108" cy="90" rx="3" ry="1.8" transform="rotate(15 108 90)" fill="#FFF4D6"/>
+  <ellipse cx="142" cy="86" rx="3" ry="1.8" transform="rotate(-10 142 86)" fill="#FFF4D6"/>
+  <ellipse cx="172" cy="88" rx="3" ry="1.8" transform="rotate(20 172 88)" fill="#FFF4D6"/>
+</svg>

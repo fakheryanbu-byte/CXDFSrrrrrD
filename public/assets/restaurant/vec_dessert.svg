@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#FDF6F0"/>
+  <circle cx="120" cy="122" r="88" fill="#F8E6D8"/>
+  <!-- Plate Shadow -->
+  <ellipse cx="120" cy="178" rx="76" ry="15" fill="#E3C9B5"/>
+  <!-- Dessert Plate -->
+  <ellipse cx="120" cy="172" rx="74" ry="18" fill="#FFFFFF" stroke="#1B4D9E" stroke-width="3.5"/>
+  <!-- Golden Kunafa / Baklava Pastry Wedge -->
+  <path d="M56 156L122 104L184 146V166C184 172 152 178 120 178C84 178 56 170 56 164V156Z" fill="#DF8F2D" stroke="#A65E14" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Creamy Cheese / Qishta Layer -->
+  <path d="M62 154L180 154V164C180 168 150 172 120 172C90 172 62 166 62 162V154Z" fill="#FFF7DF"/>
+  <!-- Top Crispy Golden Crust -->
+  <path d="M56 154L122 98L184 144L120 160L56 154Z" fill="#F2AE3D" stroke="#B66B17" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Crushed Green Pistachios -->
+  <circle cx="118" cy="122" r="5" fill="#4BA356"/>
+  <circle cx="128" cy="126" r="5.5" fill="#3B8745"/>
+  <circle cx="110" cy="130" r="4.5" fill="#63BA6E"/>
+  <circle cx="136" cy="134" r="4.5" fill="#4BA356"/>
+  <circle cx="122" cy="136" r="5" fill="#63BA6E"/>
+  <circle cx="102" cy="138" r="4" fill="#3B8745"/>
+  <!-- Sweet Syrup Drizzle Highlight -->
+  <path d="M90 144C108 136 134 144 152 138" stroke="#FCE190" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

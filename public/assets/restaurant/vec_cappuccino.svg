@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#FBF6F0"/>
+  <circle cx="120" cy="122" r="88" fill="#F3E6D7"/>
+  <!-- Saucer -->
+  <ellipse cx="118" cy="176" rx="74" ry="16" fill="#D9C7B3"/>
+  <ellipse cx="118" cy="172" rx="70" ry="14" fill="#FFFFFF" stroke="#D1DFEE" stroke-width="2.5"/>
+  <!-- Cup Handle -->
+  <path d="M168 114C190 114 192 146 164 152" stroke="#1B4D9E" stroke-width="9" stroke-linecap="round"/>
+  <!-- Wide Cappuccino Cup -->
+  <path d="M58 104H174L168 144C164 164 146 174 116 174C86 174 68 164 64 144L58 104Z" fill="#FFFFFF" stroke="#1B4D9E" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Creamy Foam Top -->
+  <ellipse cx="116" cy="104" rx="58" ry="19" fill="#B57A4B" stroke="#1B4D9E" stroke-width="3.5"/>
+  <ellipse cx="116" cy="104" rx="49" ry="14" fill="#C98E5C"/>
+  <!-- Latte Art Heart -->
+  <path d="M116 113C116 113 96 105 96 98C96 94 101 92 106 94C110 95.5 114 98.5 116 100C118 98.5 122 95.5 126 94C131 92 136 94 136 98C136 105 116 113 116 113Z" fill="#FFFDF9"/>
+  <!-- Cocoa Dusting Dots -->
+  <circle cx="84" cy="103" r="2" fill="#6F3F20"/>
+  <circle cx="148" cy="102" r="2" fill="#6F3F20"/>
+  <circle cx="144" cy="108" r="1.8" fill="#6F3F20"/>
+  <!-- Steam -->
+  <path d="M102 74C98 64 106 56 102 46" stroke="#B58A68" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M128 72C124 62 132 54 128 44" stroke="#B58A68" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+</svg>

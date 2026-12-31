@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#FDF7EE"/>
+  <circle cx="120" cy="122" r="88" fill="#F7E8D2"/>
+  <!-- Large Round Brass Tray -->
+  <circle cx="120" cy="122" r="78" fill="#D19A4B"/>
+  <circle cx="120" cy="122" r="70" fill="#F6DFB5"/>
+  <!-- Hummus / Foul Center Bowl -->
+  <circle cx="100" cy="108" r="32" fill="#FFFFFF" stroke="#D9C5A3" stroke-width="3"/>
+  <circle cx="100" cy="108" r="25" fill="#E9D2A0"/>
+  <circle cx="100" cy="108" r="12" fill="#C99824" opacity="0.85"/>
+  <circle cx="96" cy="106" r="3.5" fill="#3B8E4C"/>
+  <circle cx="104" cy="110" r="3" fill="#D6412F"/>
+  <!-- Labneh & Olive Oil Dish (Top Right) -->
+  <circle cx="154" cy="96" r="22" fill="#FFFFFF" stroke="#D9C5A3" stroke-width="2.5"/>
+  <circle cx="154" cy="96" r="16" fill="#FAFBFD"/>
+  <path d="M146 96C146 91 154 88 158 92C162 96 158 103 151 102" stroke="#D5A62C" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="154" cy="96" r="2.5" fill="#2E7D44"/>
+  <!-- Olives & Veggies Dish (Bottom Left) -->
+  <circle cx="84" cy="154" r="20" fill="#FFFFFF" stroke="#D9C5A3" stroke-width="2.5"/>
+  <circle cx="78" cy="150" r="5" fill="#2E3B2B"/>
+  <circle cx="90" cy="150" r="5" fill="#638C3B"/>
+  <circle cx="84" cy="160" r="5" fill="#2E3B2B"/>
+  <circle cx="92" cy="160" r="4.5" fill="#D94534"/>
+  <!-- Warm Pita Bread Triangles (Bottom Right) -->
+  <path d="M118 164L146 130L174 156C166 170 140 176 118 164Z" fill="#DF9F53" stroke="#AE6D2B" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M132 168L160 134L178 158C170 170 150 175 132 168Z" fill="#EBB66F" stroke="#AE6D2B" stroke-width="3" stroke-linejoin="round"/>
+</svg>

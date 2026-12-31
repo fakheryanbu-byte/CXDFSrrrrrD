@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" fill="#F2F7F4"/>
+  <circle cx="120" cy="122" r="88" fill="#E1EFE7"/>
+  <!-- Serving Tray -->
+  <rect x="30" y="66" width="180" height="120" rx="26" fill="#C48B56"/>
+  <rect x="38" y="74" width="164" height="104" rx="20" fill="#E8BE8D"/>
+  <!-- Main White Plate (Left) -->
+  <circle cx="102" cy="126" r="46" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="3"/>
+  <!-- Golden Folded Omelette -->
+  <path d="M68 122C68 102 88 92 108 96C124 99 134 114 132 128C129 144 108 150 90 146C74 143 68 134 68 122Z" fill="#FBC93D" stroke="#DF9D16" stroke-width="2.5"/>
+  <path d="M78 120C92 114 112 116 124 124" stroke="#E09E19" stroke-width="3" stroke-linecap="round"/>
+  <!-- Veggies on Plate -->
+  <circle cx="88" cy="144" r="9" fill="#46A85C"/>
+  <circle cx="88" cy="144" r="5" fill="#A3E0AE"/>
+  <circle cx="106" cy="148" r="8" fill="#DF4836"/>
+  <circle cx="122" cy="140" r="8" fill="#46A85C"/>
+  <!-- Cheese Cubes Dish (Top Right) -->
+  <circle cx="170" cy="100" r="22" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="2.5"/>
+  <rect x="158" y="90" width="11" height="11" rx="2.5" fill="#F8E7B4" stroke="#DFB958" stroke-width="1.5"/>
+  <rect x="171" y="94" width="11" height="11" rx="2.5" fill="#FFFDF6" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="162" y="102" width="10" height="9" rx="2" fill="#F8E7B4" stroke="#DFB958" stroke-width="1.5"/>
+  <!-- Tea Cup (Bottom Right) -->
+  <circle cx="170" cy="150" r="22" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="2.5"/>
+  <circle cx="170" cy="150" r="15" fill="#B53C1E"/>
+  <circle cx="170" cy="150" r="11" fill="#D4572A"/>
+  <path d="M164 146C167 143 173 143 176 146" stroke="#F6B089" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
