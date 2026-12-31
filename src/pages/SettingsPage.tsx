@@ -6,6 +6,7 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  DoorOpen,
   Edit3,
   KeyRound,
   Lock,
@@ -100,10 +101,74 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   const [newHotelName, setNewHotelName] = useState('');
   const [newHotelPhone, setNewHotelPhone] = useState('');
   const [newHotelLaundryId, setNewHotelLaundryId] = useState<string>('');
+  const [newHotelRooms, setNewHotelRooms] = useState<string[]>([]);
+  const [roomInputText, setRoomInputText] = useState('');
+  const [roomRangeStart, setRoomRangeStart] = useState('');
+  const [roomRangeEnd, setRoomRangeEnd] = useState('');
   const [savingHotelItem, setSavingHotelItem] = useState(false);
   const [updatingHotelId, setUpdatingHotelId] = useState<number | null>(null);
   const [deleteHotelTarget, setDeleteHotelTarget] = useState<Hotel | null>(null);
   const [deletingHotel, setDeletingHotel] = useState(false);
+
+  const parseRoomTokens = useCallback((rawText: string): string[] => {
+    const normalized = toEnglishDigits(rawText);
+    const parts = normalized.split(/[\s,،;؛\n\r]+/);
+    const out: string[] = [];
+    for (const part of parts) {
+      const token = part.trim();
+      if (!token) continue;
+      const rangeMatch = /^(\d{1,5})-(\d{1,5})$/.exec(token);
+      if (rangeMatch) {
+        const start = Number(rangeMatch[1]);
+        const end = Number(rangeMatch[2]);
+        const low = Math.min(start, end);
+        const high = Math.max(start, end);
+        if (high - low <= 300) {
+          for (let n = low; n <= high; n += 1) {
+            out.push(String(n));
+          }
+          continue;
+        }
+      }
+      out.push(token.slice(0, 20));
+    }
+    return out;
+  }, []);
+
+  const mergeRoomNumbers = useCallback((existing: string[], incoming: string[]): string[] => {
+    const unique = new Set<string>(existing);
+    for (const r of incoming) {
+      if (r && unique.size < 500) unique.add(r);
+    }
+    return Array.from(unique).sort((a, b) =>
+      a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }),
+    );
+  }, []);
+
+  const handleAddRoomsFromInput = useCallback(() => {
+    const tokens = parseRoomTokens(roomInputText);
+    if (tokens.length === 0) return;
+    setNewHotelRooms((prev) => mergeRoomNumbers(prev, tokens));
+    setRoomInputText('');
+  }, [mergeRoomNumbers, parseRoomTokens, roomInputText]);
+
+  const handleAddRoomsFromRange = useCallback(() => {
+    const startStr = toEnglishDigits(roomRangeStart).replace(/[^\d]/g, '');
+    const endStr = toEnglishDigits(roomRangeEnd).replace(/[^\d]/g, '');
+    if (!startStr || !endStr) return;
+    const start = Number(startStr);
+    const end = Number(endStr);
+    const low = Math.min(start, end);
+    const high = Math.max(start, end);
+    if (high - low > 300) return;
+    const generated: string[] = [];
+    for (let n = low; n <= high; n += 1) {
+      generated.push(String(n));
+    }
+    setNewHotelRooms((prev) => mergeRoomNumbers(prev, generated));
+    setRoomRangeStart('');
+    setRoomRangeEnd('');
+  }, [mergeRoomNumbers, roomRangeEnd, roomRangeStart]);
 
   // Hotel group settings form
   const [hotelName, setHotelName] = useState(hotelSettings.hotelName);
@@ -314,18 +379,25 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     }
 
     const lid = newHotelLaundryId === '' ? null : Number(newHotelLaundryId);
+    const pendingTokens = parseRoomTokens(roomInputText);
+    const finalRooms = pendingTokens.length > 0
+      ? mergeRoomNumbers(newHotelRooms, pendingTokens)
+      : newHotelRooms;
+
     setSavingHotelItem(true);
     try {
       if (editingHotel) {
         await api.updateHotel(editingHotel.id, {
           name: newHotelName.trim(),
           phone: cleanedPhone || null,
+          roomNumbers: finalRooms,
           laundryId: lid,
         });
       } else {
         await api.createHotel({
           name: newHotelName.trim(),
           phone: cleanedPhone || null,
+          roomNumbers: finalRooms,
           laundryId: lid,
         });
       }
@@ -333,6 +405,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       setNewHotelName('');
       setNewHotelPhone('');
       setNewHotelLaundryId('');
+      setNewHotelRooms([]);
+      setRoomInputText('');
+      setRoomRangeStart('');
+      setRoomRangeEnd('');
       await onRefreshAll();
       setNotice(str.saveChanges);
     } catch (err) {
@@ -388,7 +464,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     const next = toEnglishDigits(newPasscode).trim();
     const conf = toEnglishDigits(confirmPasscode).trim();
 
-    if (next.length < 6) {
+    if (next.length < 3) {
       setError(str.errPasscodeShort);
       return;
     }
@@ -570,6 +646,41 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                         )}
                       </div>
                     )}
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#EBF3FC] border border-[#C4D7F2] px-2 py-0.5 text-[11px] font-bold text-[#1B4D9E]">
+                        <DoorOpen className="w-3 h-3 shrink-0" />
+                        {hotel.roomNumbers && hotel.roomNumbers.length > 0 ? (
+                          <span>
+                            <span lang="en" dir="ltr" className="font-num">
+                              {hotel.roomNumbers.length}
+                            </span>{' '}
+                            {str.hotelRoomsCountSuffix}
+                          </span>
+                        ) : (
+                          <span className="text-[#4A6691] font-medium">{str.hotelRoomsNotAdded}</span>
+                        )}
+                      </span>
+                      {hotel.roomNumbers &&
+                        hotel.roomNumbers.slice(0, 8).map((rm) => (
+                          <span
+                            key={rm}
+                            lang="en"
+                            dir="ltr"
+                            className="rounded-md bg-[#F4F8FD] border border-[#DCE8F8] px-1.5 py-0.5 text-[11px] font-bold font-num text-[#14346B]"
+                          >
+                            {rm}
+                          </span>
+                        ))}
+                      {hotel.roomNumbers && hotel.roomNumbers.length > 8 && (
+                        <span
+                          lang="en"
+                          dir="ltr"
+                          className="rounded-md bg-[#F4F8FD] border border-[#DCE8F8] px-1.5 py-0.5 text-[11px] font-bold font-num text-[#4A6691]"
+                        >
+                          +{hotel.roomNumbers.length - 8}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
@@ -594,6 +705,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                         setNewHotelName(hotel.name);
                         setNewHotelPhone(hotel.phone ?? '');
                         setNewHotelLaundryId(hotel.laundryId ? String(hotel.laundryId) : '');
+                        setNewHotelRooms(hotel.roomNumbers ?? []);
+                        setRoomInputText('');
+                        setRoomRangeStart('');
+                        setRoomRangeEnd('');
                         setError(null);
                       }}
                       className="min-h-[42px] min-w-[42px] flex items-center justify-center rounded-xl border border-[#9AB6E0] bg-white text-[#1B4D9E] hover:bg-[#EBF3FC] cursor-pointer"
@@ -632,6 +747,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                     setNewHotelName('');
                     setNewHotelPhone('');
                     setNewHotelLaundryId('');
+                    setNewHotelRooms([]);
+                    setRoomInputText('');
+                    setRoomRangeStart('');
+                    setRoomRangeEnd('');
                   }}
                   className="text-xs font-bold text-[#4A6691] hover:text-[#1B4D9E] cursor-pointer"
                 >
@@ -690,6 +809,133 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   </option>
                 ))}
               </select>
+            </div>
+
+            {/* Room Numbers Editor */}
+            <div className="rounded-xl bg-[#F4F8FD] border border-[#C4D7F2] p-3.5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <label className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B4D9E]">
+                  <DoorOpen className="w-3.5 h-3.5 shrink-0" />
+                  <span>{str.hotelRoomsLabel}</span>
+                </label>
+                {newHotelRooms.length > 0 && (
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-bold text-[#14346B]">
+                      {str.hotelRoomsTotalLabel}{' '}
+                      <span lang="en" dir="ltr" className="font-num text-[#1B4D9E]">
+                        {newHotelRooms.length}
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setNewHotelRooms([])}
+                      className="text-[11px] font-bold text-[#C9332B] hover:underline cursor-pointer"
+                    >
+                      {str.hotelRoomsClearAll}
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Single / Comma / Range text input */}
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  lang="en"
+                  dir="ltr"
+                  value={roomInputText}
+                  onChange={(e) => setRoomInputText(toEnglishDigits(e.target.value))}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleAddRoomsFromInput();
+                    }
+                  }}
+                  placeholder={str.hotelRoomsPlaceholder}
+                  className={`flex-1 min-w-0 min-h-[42px] rounded-xl border border-[#9AB6E0] bg-white px-3 text-sm font-num ${
+                    rtl ? 'text-right' : 'text-left'
+                  } text-[#14346B] placeholder:text-[#8AA4CC] focus:border-[#1B4D9E] focus:outline-none`}
+                />
+                <button
+                  type="button"
+                  onClick={handleAddRoomsFromInput}
+                  disabled={!roomInputText.trim()}
+                  className="min-h-[42px] px-3.5 rounded-xl bg-[#1B4D9E] text-white text-xs font-bold hover:bg-[#153D7E] disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>{str.hotelRoomsAddBtn}</span>
+                </button>
+              </div>
+
+              {/* Quick Range Generator */}
+              <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#DCE8F8]">
+                <span className="text-[11px] font-semibold text-[#4A6691] whitespace-nowrap">
+                  {str.hotelRoomsRangeLabel}
+                </span>
+                <input
+                  type="text"
+                  lang="en"
+                  dir="ltr"
+                  inputMode="numeric"
+                  value={roomRangeStart}
+                  onChange={(e) =>
+                    setRoomRangeStart(toEnglishDigits(e.target.value).replace(/[^\d]/g, ''))
+                  }
+                  placeholder={str.hotelRoomsFrom}
+                  className="w-20 min-h-[36px] rounded-lg border border-[#9AB6E0] bg-white px-2 text-xs font-bold font-num text-center text-[#14346B] focus:border-[#1B4D9E] focus:outline-none"
+                />
+                <span className="text-xs font-bold text-[#4A6691]">–</span>
+                <input
+                  type="text"
+                  lang="en"
+                  dir="ltr"
+                  inputMode="numeric"
+                  value={roomRangeEnd}
+                  onChange={(e) =>
+                    setRoomRangeEnd(toEnglishDigits(e.target.value).replace(/[^\d]/g, ''))
+                  }
+                  placeholder={str.hotelRoomsTo}
+                  className="w-20 min-h-[36px] rounded-lg border border-[#9AB6E0] bg-white px-2 text-xs font-bold font-num text-center text-[#14346B] focus:border-[#1B4D9E] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={handleAddRoomsFromRange}
+                  disabled={!roomRangeStart || !roomRangeEnd}
+                  className="min-h-[36px] px-3 rounded-lg border border-[#1B4D9E] bg-white text-[#1B4D9E] text-xs font-bold hover:bg-[#EBF3FC] disabled:opacity-40 cursor-pointer whitespace-nowrap"
+                >
+                  {str.hotelRoomsAddRangeBtn}
+                </button>
+              </div>
+
+              {/* Added Rooms Chips */}
+              {newHotelRooms.length === 0 ? (
+                <p className="text-[11px] text-[#4A6691] leading-relaxed">
+                  {str.hotelRoomsEmptyHint}
+                </p>
+              ) : (
+                <div className="max-h-40 overflow-y-auto flex flex-wrap gap-1.5 pt-1">
+                  {newHotelRooms.map((room) => (
+                    <span
+                      key={room}
+                      className="inline-flex items-center gap-1 rounded-lg bg-white border border-[#9AB6E0] px-2 py-1 text-xs font-bold text-[#14346B]"
+                    >
+                      <span lang="en" dir="ltr" className="font-num">
+                        {room}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setNewHotelRooms((prev) => prev.filter((r) => r !== room))
+                        }
+                        aria-label={`${str.deleteLabel} ${room}`}
+                        className="text-[#6E8AB3] hover:text-[#C9332B] cursor-pointer"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             <button

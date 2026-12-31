@@ -49,6 +49,7 @@ export interface Hotel {
   id: number;
   name: string;
   phone: string | null;
+  roomNumbers: string[];
   laundryId: number | null;
   laundryName: string | null;
   laundryAddress: string | null;

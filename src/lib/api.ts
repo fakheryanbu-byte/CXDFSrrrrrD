@@ -146,6 +146,7 @@ export const api = {
   async createHotel(payload: {
     name: string;
     phone?: string | null;
+    roomNumbers?: string[];
     laundryId: number | null;
   }): Promise<Hotel> {
     const res = await apiFetch('/api/hotels', {
@@ -161,6 +162,7 @@ export const api = {
     payload: Partial<{
       name: string;
       phone: string | null;
+      roomNumbers: string[];
       laundryId: number | null;
       isActive: boolean;
     }>,

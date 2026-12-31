@@ -443,6 +443,18 @@ export interface UIStrings {
   hotelNamePlaceholder: string;
   hotelPhoneInput: string;
   hotelPhonePlaceholder: string;
+  hotelRoomsLabel: string;
+  hotelRoomsPlaceholder: string;
+  hotelRoomsAddBtn: string;
+  hotelRoomsRangeLabel: string;
+  hotelRoomsFrom: string;
+  hotelRoomsTo: string;
+  hotelRoomsAddRangeBtn: string;
+  hotelRoomsTotalLabel: string;
+  hotelRoomsClearAll: string;
+  hotelRoomsEmptyHint: string;
+  hotelRoomsCountSuffix: string;
+  hotelRoomsNotAdded: string;
   assignedLaundryInput: string;
   chooseLaundryOption: string;
   saveHotelEdits: string;
@@ -1037,6 +1049,18 @@ const AR: UIStrings = {
   hotelNamePlaceholder: 'مثال: فخر 6',
   hotelPhoneInput: 'رقم جوال الفندق (اختياري)',
   hotelPhonePlaceholder: 'مثال: 0531114507',
+  hotelRoomsLabel: 'أرقام الغرف (اختياري)',
+  hotelRoomsPlaceholder: 'مثال: 101, 102, 103 أو 101-115',
+  hotelRoomsAddBtn: 'إضافة',
+  hotelRoomsRangeLabel: 'إضافة نطاق سريع:',
+  hotelRoomsFrom: 'من',
+  hotelRoomsTo: 'إلى',
+  hotelRoomsAddRangeBtn: 'إضافة النطاق',
+  hotelRoomsTotalLabel: 'إجمالي الغرف:',
+  hotelRoomsClearAll: 'مسح الكل',
+  hotelRoomsEmptyHint: 'أدخل أرقام الغرف مفصولة بفاصلة أو أضف نطاقًا (مثل من 101 إلى 115)',
+  hotelRoomsCountSuffix: 'غرفة',
+  hotelRoomsNotAdded: 'لم تُضف أرقام الغرف بعد',
   assignedLaundryInput: 'المغسلة المسندة لهذا الفندق',
   chooseLaundryOption: '— اختر المغسلة —',
   saveHotelEdits: 'حفظ تعديلات الفندق',
@@ -1217,7 +1241,7 @@ const AR: UIStrings = {
   changePasscodeBtn: 'تحديث الرقم السري',
   passcodeChangedMsg: 'تم تحديث الرقم السري للمدير بنجاح.',
   errPasscodeMismatch: 'الرقم السري الجديد وتأكيده غير متطابقين.',
-  errPasscodeShort: 'الرقم السري الجديد يجب ألا يقل عن 6 أحرف أو أرقام.',
+  errPasscodeShort: 'الرقم السري الجديد يجب ألا يقل عن 3 أحرف أو أرقام.',
   autoLockNotice: 'يُقفل وضع المدير تلقائيًا بعد 5 دقائق من عدم النشاط لحماية الإعدادات.',
   saudiMobileError: 'رقم الجوال السعودي يجب أن يتكون من 10 أرقام ويبدأ بـ 05.',
   incompletePhoneWarning: 'رقم الجوال غير مكتمل (يجب أن يكون 10 أرقام ويبدأ بـ 05)',
@@ -1629,6 +1653,18 @@ const EN: UIStrings = {
   hotelNamePlaceholder: 'e.g. Fakhr 6',
   hotelPhoneInput: 'Hotel Phone (Optional)',
   hotelPhonePlaceholder: 'e.g. 0531114507',
+  hotelRoomsLabel: 'Room Numbers (optional)',
+  hotelRoomsPlaceholder: 'e.g. 101, 102, 103 or 101-115',
+  hotelRoomsAddBtn: 'Add',
+  hotelRoomsRangeLabel: 'Quick range:',
+  hotelRoomsFrom: 'From',
+  hotelRoomsTo: 'To',
+  hotelRoomsAddRangeBtn: 'Add Range',
+  hotelRoomsTotalLabel: 'Total rooms:',
+  hotelRoomsClearAll: 'Clear all',
+  hotelRoomsEmptyHint: 'Enter room numbers separated by commas or add a range (e.g. 101 to 115)',
+  hotelRoomsCountSuffix: 'rooms',
+  hotelRoomsNotAdded: 'No room numbers added yet',
   assignedLaundryInput: 'Assigned Laundry',
   chooseLaundryOption: '— Select Laundry —',
   saveHotelEdits: 'Save Hotel',
@@ -1809,7 +1845,7 @@ const EN: UIStrings = {
   changePasscodeBtn: 'Update Passcode',
   passcodeChangedMsg: 'Manager passcode updated successfully.',
   errPasscodeMismatch: 'New passcode and confirmation do not match.',
-  errPasscodeShort: 'New passcode must be at least 6 characters.',
+  errPasscodeShort: 'New passcode must be at least 3 characters.',
   autoLockNotice: 'Manager mode locks automatically after 5 minutes of inactivity.',
   saudiMobileError: 'Saudi mobile number must be 10 digits starting with 05.',
   incompletePhoneWarning: 'Incomplete mobile number (must be 10 digits starting with 05)',
@@ -2221,6 +2257,18 @@ const HI: UIStrings = {
   hotelNamePlaceholder: 'जैसे: फखर 6',
   hotelPhoneInput: 'होटल फ़ोन नंबर (वैकल्पिक)',
   hotelPhonePlaceholder: 'जैसे: 0531114507',
+  hotelRoomsLabel: 'कमरा नंबर (वैकल्पिक)',
+  hotelRoomsPlaceholder: 'जैसे: 101, 102, 103 या 101-115',
+  hotelRoomsAddBtn: 'जोड़ें',
+  hotelRoomsRangeLabel: 'त्वरित रेंज:',
+  hotelRoomsFrom: 'से',
+  hotelRoomsTo: 'तक',
+  hotelRoomsAddRangeBtn: 'रेंज जोड़ें',
+  hotelRoomsTotalLabel: 'कुल कमरे:',
+  hotelRoomsClearAll: 'सभी हटाएँ',
+  hotelRoomsEmptyHint: 'कॉमा से अलग कमरा नंबर लिखें या रेंज जोड़ें (जैसे 101 से 115)',
+  hotelRoomsCountSuffix: 'कमरे',
+  hotelRoomsNotAdded: 'अभी तक कमरा नंबर नहीं जोड़े गए',
   assignedLaundryInput: 'इस होटल की लॉन्ड्री',
   chooseLaundryOption: '— लॉन्ड्री चुनें —',
   saveHotelEdits: 'होटल सेव करें',
@@ -2401,7 +2449,7 @@ const HI: UIStrings = {
   changePasscodeBtn: 'पासकोड अपडेट करें',
   passcodeChangedMsg: 'मैनेजर पासकोड सफलतापूर्वक बदल गया।',
   errPasscodeMismatch: 'नया पासकोड और पुष्टि मेल नहीं खाते।',
-  errPasscodeShort: 'नया पासकोड कम से कम 6 अक्षरों का होना चाहिए।',
+  errPasscodeShort: 'नया पासकोड कम से कम 3 अक्षरों का होना चाहिए।',
   autoLockNotice: '5 मिनट तक कोई गतिविधि न होने पर मैनेजर मोड अपने आप लॉक हो जाता है।',
   saudiMobileError: 'सऊदी मोबाइल नंबर 10 अंकों का होना चाहिए और 05 से शुरू होना चाहिए।',
   incompletePhoneWarning: 'अधूरा नंबर (05 से शुरू होने वाले 10 अंक आवश्यक)',

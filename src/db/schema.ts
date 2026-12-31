@@ -50,6 +50,7 @@ export const hotels = pgTable('hotels', {
   id: serial('id').primaryKey(),
   name: text('name').notNull().unique(),
   phone: text('phone'),
+  roomNumbers: text('room_numbers').notNull().default('[]'),
   laundryId: integer('laundry_id').references(() => laundries.id, { onDelete: 'set null' }),
   sortOrder: integer('sort_order').notNull().default(0),
   isActive: boolean('is_active').notNull().default(true),

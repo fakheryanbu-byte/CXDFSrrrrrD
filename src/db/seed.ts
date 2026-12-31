@@ -327,10 +327,10 @@ async function runSeed(): Promise<void> {
 
       // ── المشروبات ──
       {
-        nameAr: 'دلة قهوة عربي مع تمر',
-        nameEn: 'Arabic Coffee Dallah & Dates',
-        descriptionAr: 'دلة قهوة عربية أصيلة بالهيل تُقدّم مع التمر',
-        descriptionEn: 'Traditional Arabic coffee dallah served with dates',
+        nameAr: 'قهوة سعودي مع تمر',
+        nameEn: 'Saudi Coffee with Dates',
+        descriptionAr: 'قهوة سعودية أصيلة بالهيل تُقدّم مع التمر',
+        descriptionEn: 'Authentic Saudi coffee with cardamom served with dates',
         category: 'drinks',
         price: '25.00',
         imageUrl: '/assets/restaurant/vec_arabic_coffee.svg',

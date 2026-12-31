@@ -43,11 +43,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   const str = t(lang);
   const [signingIn, setSigningIn] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [unauthorizedHost, setUnauthorizedHost] = useState<string | null>(null);
+  const [copiedHost, setCopiedHost] = useState(false);
   const [copied, setCopied] = useState(false);
   const isInApp = useMemo(() => detectInAppBrowser(), []);
 
   const handleGoogleSignIn = async () => {
     setError(null);
+    setUnauthorizedHost(null);
     setSigningIn(true);
     try {
       await signInWithGoogle();
@@ -62,11 +65,25 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         setError(str.errPopupBlocked);
       } else if (code === 'auth/unauthorized-domain') {
         setError(str.errUnauthorizedDomain);
+        if (typeof window !== 'undefined' && window.location.hostname) {
+          setUnauthorizedHost(window.location.hostname);
+        }
       } else {
         setError(str.errAuthGeneric);
       }
     } finally {
       setSigningIn(false);
+    }
+  };
+
+  const handleCopyHost = async () => {
+    if (!unauthorizedHost) return;
+    try {
+      await navigator.clipboard.writeText(unauthorizedHost);
+      setCopiedHost(true);
+      setTimeout(() => setCopiedHost(false), 2000);
+    } catch {
+      // ignore clipboard errors
     }
   };
 
@@ -209,9 +226,30 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           )}
 
           {shownError && (
-            <div className="rounded-xl bg-red-50 border border-red-300 px-4 py-3 flex items-start gap-2.5 text-xs font-bold text-[#C9332B] leading-relaxed">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{shownError}</span>
+            <div className="rounded-xl bg-red-50 border border-red-300 px-4 py-3 space-y-2.5 text-xs font-bold text-[#C9332B] leading-relaxed">
+              <div className="flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{shownError}</span>
+              </div>
+              {unauthorizedHost && (
+                <div className="flex items-center justify-between gap-2 rounded-lg bg-white border border-red-200 px-2.5 py-2">
+                  <code
+                    dir="ltr"
+                    lang="en"
+                    className="text-[11px] font-mono font-bold text-[#14346B] break-all select-all"
+                  >
+                    {unauthorizedHost}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyHost()}
+                    className="shrink-0 min-h-[32px] inline-flex items-center gap-1 rounded-md bg-[#1B4D9E] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#153D7E] cursor-pointer"
+                  >
+                    {copiedHost ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedHost ? str.pwaLinkCopied : str.pwaCopyLink}</span>
+                  </button>
+                </div>
+              )}
             </div>
           )}
 

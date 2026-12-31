@@ -79,9 +79,9 @@ export const DISH_VECTOR_OPTIONS: DishVectorOption[] = [
     id: 'arabic_coffee',
     url: '/assets/restaurant/vec_arabic_coffee.svg',
     category: 'drinks',
-    labelAr: 'دلة قهوة عربي',
-    labelEn: 'Arabic Coffee',
-    labelHi: 'अरबी कॉफ़ी',
+    labelAr: 'قهوة سعودي مع تمر',
+    labelEn: 'Saudi Coffee & Dates',
+    labelHi: 'सऊदी कॉफ़ी और खजूर',
   },
   {
     id: 'turkish_coffee',
@@ -198,11 +198,18 @@ export function getDefaultVectorForDish(
   if (text.includes('شرقي') || text.includes('oriental')) {
     return '/assets/restaurant/vec_oriental_breakfast.svg';
   }
+  if (
+    text.includes('دلة') ||
+    text.includes('عربي') ||
+    text.includes('dallah') ||
+    text.includes('arabic coffee') ||
+    ((text.includes('قهوة') || text.includes('قهوه') || text.includes('coffee')) &&
+      (text.includes('سعود') || text.includes('saudi')))
+  ) {
+    return '/assets/restaurant/vec_arabic_coffee.svg';
+  }
   if (text.includes('سعودي') || text.includes('saudi')) {
     return '/assets/restaurant/vec_saudi_breakfast.svg';
-  }
-  if (text.includes('دلة') || text.includes('عربي') || text.includes('dallah') || text.includes('arabic coffee')) {
-    return '/assets/restaurant/vec_arabic_coffee.svg';
   }
   if (text.includes('تركي') || text.includes('turkish')) {
     return '/assets/restaurant/vec_turkish_coffee.svg';

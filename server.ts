@@ -141,6 +141,76 @@ async function getNextBatchNumber(): Promise<number> {
   return Math.max(101, Number(currentMax) + 1);
 }
 
+function normalizeDigitsServer(value: string): string {
+  const map: Record<string, string> = {
+    '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
+    '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9',
+    '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
+    '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
+    '०': '0', '१': '1', '२': '2', '३': '3', '४': '4',
+    '५': '5', '६': '6', '७': '7', '८': '8', '९': '9',
+  };
+  return value.replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F]/g, (ch) => map[ch] ?? ch);
+}
+
+function sanitizeRoomNumbers(input: unknown): string[] {
+  const rawTokens: string[] = [];
+  if (Array.isArray(input)) {
+    for (const entry of input) {
+      if (typeof entry === 'string' || typeof entry === 'number') {
+        rawTokens.push(String(entry));
+      }
+    }
+  } else if (typeof input === 'string') {
+    rawTokens.push(input);
+  } else {
+    return [];
+  }
+
+  const unique = new Set<string>();
+  const MAX_ROOMS = 500;
+
+  for (const raw of rawTokens) {
+    const normalized = normalizeDigitsServer(raw);
+    const parts = normalized.split(/[\s,،;؛\n\r]+/);
+    for (const part of parts) {
+      const token = part.trim();
+      if (!token) continue;
+      const rangeMatch = /^(\d{1,5})-(\d{1,5})$/.exec(token);
+      if (rangeMatch) {
+        const start = Number(rangeMatch[1]);
+        const end = Number(rangeMatch[2]);
+        const low = Math.min(start, end);
+        const high = Math.max(start, end);
+        if (high - low <= 300) {
+          for (let n = low; n <= high && unique.size < MAX_ROOMS; n += 1) {
+            unique.add(String(n));
+          }
+          continue;
+        }
+      }
+      const cleaned = token.slice(0, 20);
+      if (cleaned && unique.size < MAX_ROOMS) {
+        unique.add(cleaned);
+      }
+    }
+  }
+
+  return Array.from(unique).sort((a, b) =>
+    a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }),
+  );
+}
+
+function parseStoredRoomNumbers(raw: string | null | undefined): string[] {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return sanitizeRoomNumbers(parsed);
+  } catch {
+    return [];
+  }
+}
+
 async function getHydratedHotels(): Promise<Hotel[]> {
   const [hotelRows, laundryRows] = await Promise.all([
     db.select().from(hotels).orderBy(asc(hotels.sortOrder), asc(hotels.id)),
@@ -153,6 +223,7 @@ async function getHydratedHotels(): Promise<Hotel[]> {
       id: h.id,
       name: h.name,
       phone: h.phone ?? null,
+      roomNumbers: parseStoredRoomNumbers(h.roomNumbers),
       laundryId: h.laundryId ?? null,
       laundryName: l?.name ?? null,
       laundryAddress: l?.address ?? null,
@@ -341,16 +412,19 @@ function serializeHotelSettings(row: {
 }
 
 async function verifyCurrentManagerPasscode(candidate: string): Promise<boolean> {
-  const envPasscode = (process.env['ADMIN_PASSCODE'] ?? '').trim();
-  if (envPasscode) {
-    return timingSafeStringEqual(candidate, envPasscode);
-  }
   const [settingsRow] = await db
     .select({ managerPasscodeHash: hotelSettings.managerPasscodeHash })
     .from(hotelSettings)
     .orderBy(asc(hotelSettings.id))
     .limit(1);
-  return verifyPasscodeHash(candidate, settingsRow?.managerPasscodeHash);
+  if (settingsRow?.managerPasscodeHash) {
+    return verifyPasscodeHash(candidate, settingsRow.managerPasscodeHash);
+  }
+  const envPasscode = (process.env['ADMIN_PASSCODE'] ?? '').trim();
+  if (envPasscode) {
+    return timingSafeStringEqual(candidate, envPasscode);
+  }
+  return false;
 }
 
 // ============================================================================
@@ -374,7 +448,7 @@ app.post('/api/admin/unlock', requireApprovedUser, requireAdminAccount, async (r
       return;
     }
 
-    const rawPasscode = typeof req.body?.passcode === 'string' ? req.body.passcode : '';
+    const rawPasscode = typeof req.body?.passcode === 'string' ? req.body.passcode.trim() : '';
     if (!rawPasscode || rawPasscode.length > 128) {
       res.status(400).json({ error: 'يرجى إدخال الرقم السري للمدير.' });
       return;
@@ -420,19 +494,12 @@ app.post(
         res.status(400).json({ error: 'يرجى إدخال الرقم السري الحالي.' });
         return;
       }
-      if (newPasscode.length < 4 || newPasscode.length > 64) {
-        res.status(400).json({ error: 'يجب أن يكون الرقم السري الجديد بين 4 و 64 حرفًا أو رقمًا.' });
+      if (newPasscode.length < 3 || newPasscode.length > 64) {
+        res.status(400).json({ error: 'يجب أن يكون الرقم السري الجديد بين 3 و 64 حرفًا أو رقمًا.' });
         return;
       }
 
-      if ((process.env['ADMIN_PASSCODE'] ?? '').trim()) {
-        res.status(400).json({
-          error: 'الرقم السري مضبوط عبر متغير البيئة ADMIN_PASSCODE؛ لتغييره يرجى تحديثه من إعدادات البيئة.',
-        });
-        return;
-      }
-
-      const matched = await verifyCurrentManagerPasscode(currentPasscode);
+      const matched = await verifyCurrentManagerPasscode(currentPasscode.trim());
       if (!matched) {
         res.status(401).json({ error: 'الرقم السري الحالي غير صحيح.' });
         return;
@@ -607,12 +674,20 @@ app.post('/api/hotels', requireApprovedUser, requireOwnerAdminUnlocked, async (r
       }
     }
 
+    const roomNumbers = sanitizeRoomNumbers(req.body?.roomNumbers);
     const [maxRow] = await db.select({ maxSort: max(hotels.sortOrder) }).from(hotels);
     const nextSort = (maxRow?.maxSort ?? 0) + 1;
 
     const [inserted] = await db
       .insert(hotels)
-      .values({ name, phone, laundryId, sortOrder: nextSort, isActive: true })
+      .values({
+        name,
+        phone,
+        roomNumbers: JSON.stringify(roomNumbers),
+        laundryId,
+        sortOrder: nextSort,
+        isActive: true,
+      })
       .returning();
 
     const list = await getHydratedHotels();
@@ -675,6 +750,11 @@ app.patch(
           }
           updates.laundryId = lid;
         }
+      }
+
+      if (req.body?.roomNumbers !== undefined) {
+        const sanitizedRooms = sanitizeRoomNumbers(req.body.roomNumbers);
+        updates.roomNumbers = JSON.stringify(sanitizedRooms);
       }
 
       if (typeof req.body?.isActive === 'boolean') {
