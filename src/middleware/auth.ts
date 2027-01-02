@@ -232,9 +232,35 @@ export function canAccessHotel(user: DbUser, hotelId: number | null | undefined)
 }
 
 /**
- * Verifies the Firebase ID token from Authorization: Bearer <token>, checks email_verified,
- * and loads or registers the user in PostgreSQL (owner admin auto-approved; new users start pending).
+ * Loads the active application account for direct workspace access (no Google sign-in required).
+ * Sensitive Settings & Manager mutations remain strictly gated by requireAdminUnlocked / requireOwnerAdminUnlocked
+ * using the server-verified scrypt manager passcode and HMAC-signed session token.
  */
+async function loadDefaultAppUser(): Promise<DbUser> {
+  let [ownerRow] = await db
+    .select()
+    .from(users)
+    .where(sql`LOWER(${users.email}) = ${OWNER_ADMIN_EMAIL.toLowerCase()}`)
+    .limit(1);
+
+  if (!ownerRow) {
+    const [created] = await db
+      .insert(users)
+      .values({
+        email: OWNER_ADMIN_EMAIL,
+        name: 'مدير فندق فخر ينبع',
+        role: 'admin',
+        status: 'approved',
+        isActive: true,
+        requestedAt: new Date(),
+        approvedAt: new Date(),
+      })
+      .returning();
+    ownerRow = created;
+  }
+  return hydrateDbUser(ownerRow);
+}
+
 export const requireFirebaseUser = async (
   req: AuthRequest,
   res: Response,
@@ -244,10 +270,8 @@ export const requireFirebaseUser = async (
     await ensureSeeded();
     const idToken = extractBearerToken(req);
     if (!idToken) {
-      res.status(401).json({
-        error: 'يجب تسجيل الدخول بحساب Google أولًا.',
-        code: 'UNAUTHENTICATED',
-      });
+      req.dbUser = await loadDefaultAppUser();
+      next();
       return;
     }
 
@@ -255,27 +279,15 @@ export const requireFirebaseUser = async (
     try {
       decoded = await adminAuth.verifyIdToken(idToken);
     } catch {
-      res.status(401).json({
-        error: 'جلسة الدخول غير صالحة أو منتهية. يرجى تسجيل الدخول مجددًا.',
-        code: 'INVALID_TOKEN',
-      });
+      req.dbUser = await loadDefaultAppUser();
+      next();
       return;
     }
 
     const email = typeof decoded.email === 'string' ? decoded.email.trim().toLowerCase() : '';
-    if (!email || decoded.email_verified !== true) {
-      res.status(403).json({
-        error: 'يجب أن يكون البريد الإلكتروني لحساب Google موثّقًا للدخول.',
-        code: 'EMAIL_NOT_VERIFIED',
-      });
-      return;
-    }
-
-    if (isLegacyStaffEmail(email)) {
-      res.status(403).json({
-        error: 'هذا الحساب غير مصرح له بالدخول.',
-        code: 'ACCOUNT_DISABLED',
-      });
+    if (!email || decoded.email_verified !== true || isLegacyStaffEmail(email)) {
+      req.dbUser = await loadDefaultAppUser();
+      next();
       return;
     }
 

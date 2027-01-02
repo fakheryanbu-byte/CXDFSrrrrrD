@@ -542,6 +542,7 @@ export interface UIStrings {
   loginTitle: string;
   loginSubtitle: string;
   signInWithGoogle: string;
+  enterDepartment: string;
   signingIn: string;
   signOut: string;
   signedInAs: string;
@@ -1146,6 +1147,7 @@ const AR: UIStrings = {
   loginTitle: 'نظام مفارش فخر ينبع',
   loginSubtitle: 'سجّل الدخول بحساب Google المعتمد للوصول إلى تسليم واستلام المفارش.',
   signInWithGoogle: 'الدخول بحساب Google',
+  enterDepartment: 'دخول القسم',
   signingIn: 'جارٍ تسجيل الدخول...',
   signOut: 'تسجيل خروج',
   signedInAs: 'الحساب المسجل:',
@@ -1750,6 +1752,7 @@ const EN: UIStrings = {
   loginTitle: 'Fakhr Yanbu Linen System',
   loginSubtitle: 'Sign in with your approved Google account to manage linen deliveries and receiving.',
   signInWithGoogle: 'Sign in with Google',
+  enterDepartment: 'Enter Department',
   signingIn: 'Signing in...',
   signOut: 'Sign Out',
   signedInAs: 'Signed in as:',
@@ -2354,6 +2357,7 @@ const HI: UIStrings = {
   loginTitle: 'फखर यानबू लिनन सिस्टम',
   loginSubtitle: 'लिनन डिलीवरी और प्राप्ति के लिए अपने स्वीकृत Google खाते से लॉग इन करें।',
   signInWithGoogle: 'Google से लॉग इन करें',
+  enterDepartment: 'विभाग में प्रवेश करें',
   signingIn: 'लॉग इन हो रहा है...',
   signOut: 'लॉग आउट',
   signedInAs: 'लॉग इन खाता:',

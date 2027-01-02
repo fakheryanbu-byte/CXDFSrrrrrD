@@ -12,10 +12,7 @@ import {
   ShoppingBag,
   UtensilsCrossed,
 } from 'lucide-react';
-import { onAuthStateChanged, type User as FirebaseUser } from 'firebase/auth';
-import { auth, logOut } from './lib/firebase';
 import {
-  ApiError,
   api,
   setAdminSessionToken,
   setAuthInvalidationListener,
@@ -47,7 +44,6 @@ import { OfflineIndicator } from './components/PWAInstallButton';
 import { WhatsAppModal } from './components/WhatsAppModal';
 import { AdminUnlockModal } from './components/AdminUnlockModal';
 import { LoginScreen, type WorkspaceKey } from './components/LoginScreen';
-import { AccountStatusScreen } from './components/AccountStatusScreen';
 
 type LaundryPageKey = 'delivery' | 'receiving' | 'history' | 'reports' | 'settings';
 
@@ -92,12 +88,9 @@ export default function App() {
   const [restaurantSettingsOpen, setRestaurantSettingsOpen] = useState(false);
   const [pendingGuestOrdersCount, setPendingGuestOrdersCount] = useState(0);
 
-  // Firebase Auth + Server account status
-  const [authReady, setAuthReady] = useState(false);
-  const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
-  const [authError, setAuthError] = useState<string | null>(null);
+  // Direct workspace entry (no Google sign-in required)
+  const [hasEnteredWorkspace, setHasEnteredWorkspace] = useState(false);
   const [dbUser, setDbUser] = useState<AppUser | null>(null);
-  const [checkingAccount, setCheckingAccount] = useState(false);
 
   // Two-layer Manager Mode: requires approved admin Google account + unlocked passcode session
   const [isAdminUnlocked, setIsAdminUnlocked] = useState(false);
@@ -208,7 +201,7 @@ export default function App() {
       }
     } finally {
       clearSessionState();
-      await logOut().catch(() => {});
+      setHasEnteredWorkspace(false);
     }
   }, [clearSessionState, isAdminUnlocked]);
 
@@ -265,53 +258,21 @@ export default function App() {
     [str.loadError],
   );
 
-  const checkAccountStatus = useCallback(async () => {
-    if (!auth.currentUser) return;
-    setCheckingAccount(true);
-    setAuthError(null);
-    try {
-      const me = await api.me();
-      setDbUser(me.user);
+  const handleEnterWorkspace = useCallback(
+    (next: WorkspaceKey) => {
+      handleSelectWorkspace(next);
+      setHasEnteredWorkspace(true);
+    },
+    [handleSelectWorkspace],
+  );
 
-      if (me.user.status === 'approved' && me.user.isActive) {
-        await loadAllData();
-      } else {
-        setPendingUsersCount(0);
-        setAdminSessionToken(null);
-        setIsAdminUnlocked(false);
-      }
-    } catch (err) {
-      if (err instanceof ApiError && err.code === 'EMAIL_NOT_VERIFIED') {
-        setAuthError(str.emailVerifiedRequired);
-        await logOut().catch(() => {});
-        clearSessionState();
-      } else {
-        setDataError(err instanceof Error ? err.message : str.loadError);
-      }
-    } finally {
-      setCheckingAccount(false);
-    }
-  }, [clearSessionState, loadAllData, str.emailVerifiedRequired, str.loadError]);
-
-  // Listen to Firebase Auth state changes
+  // Load workspace data once a department is chosen
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (fbUser) => {
-      setFirebaseUser(fbUser);
-      setAuthReady(true);
-      if (!fbUser) {
-        clearSessionState();
-      }
-    });
-    return () => unsubscribe();
-  }, [clearSessionState]);
+    if (!hasEnteredWorkspace) return;
+    void loadAllData();
+  }, [hasEnteredWorkspace, loadAllData]);
 
-  // Verify account with backend once Firebase user signs in
-  useEffect(() => {
-    if (!authReady || !firebaseUser) return;
-    void checkAccountStatus();
-  }, [authReady, firebaseUser, checkAccountStatus]);
-
-  // Immediate server-side invalidation listener (disabled/rejected/pending or admin lock expiry)
+  // Immediate server-side invalidation listener (admin lock expiry)
   useEffect(() => {
     setAuthInvalidationListener((code) => {
       if (code === 'ADMIN_LOCKED') {
@@ -324,22 +285,12 @@ export default function App() {
       if (code === 'OWNER_ADMIN_REQUIRED') {
         setLaundryPage((curr) => (curr === 'settings' ? 'delivery' : curr));
         setRestaurantSettingsOpen(false);
-        return;
-      }
-      if (
-        code === 'ACCOUNT_DISABLED' ||
-        code === 'ACCOUNT_REJECTED' ||
-        code === 'ACCOUNT_PENDING'
-      ) {
-        setAdminSessionToken(null);
-        setIsAdminUnlocked(false);
-        void checkAccountStatus();
       }
     });
     return () => setAuthInvalidationListener(null);
-  }, [checkAccountStatus]);
+  }, []);
 
-  const isApproved = Boolean(dbUser && dbUser.status === 'approved' && dbUser.isActive);
+  const isApproved = Boolean(hasEnteredWorkspace && dbUser && dbUser.status === 'approved' && dbUser.isActive);
   const isAdminAccount = Boolean(isApproved && dbUser?.role === 'admin');
   const isOwnerAdmin = isOwnerAdminUser(dbUser);
 
@@ -480,30 +431,21 @@ export default function App() {
     );
   };
 
-  // Gate 1: Waiting for Firebase Auth initialization
-  if (!authReady) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F4F8FD] p-4">
-        <div className="text-sm font-bold text-[#1B4D9E]">{str.loadingApp}</div>
-      </div>
-    );
-  }
-
-  // Gate 2: Not signed in with Google -> LoginScreen with Laundry vs Restaurant selector
-  if (!firebaseUser) {
+  // Gate 1: Choose Department (Laundry vs Restaurant) — no Google login required
+  if (!hasEnteredWorkspace) {
     return (
       <LoginScreen
         lang={lang}
         onChangeLang={setLang}
         selectedWorkspace={workspace}
         onSelectWorkspace={handleSelectWorkspace}
-        externalError={authError}
+        onEnterWorkspace={handleEnterWorkspace}
       />
     );
   }
 
-  // Gate 3: Checking account approval with backend
-  if ((checkingAccount || loadingData) && !dbUser) {
+  // Gate 2: Loading workspace data
+  if (loadingData && !dbUser) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F4F8FD] p-4">
         <div className="text-sm font-bold text-[#1B4D9E]">{str.loadingApp}</div>
@@ -511,7 +453,7 @@ export default function App() {
     );
   }
 
-  // Gate 4: Error checking account before user loaded
+  // Gate 3: Error loading workspace data
   if (dataError && !dbUser) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F4F8FD] p-4">
@@ -520,7 +462,7 @@ export default function App() {
           <div className="flex gap-2 justify-center">
             <button
               type="button"
-              onClick={() => void checkAccountStatus()}
+              onClick={() => void loadAllData()}
               className="min-h-[44px] px-5 rounded-xl bg-[#1B4D9E] text-white text-sm font-bold hover:bg-[#153D7E] cursor-pointer"
             >
               {str.retry}
@@ -528,26 +470,13 @@ export default function App() {
             <button
               type="button"
               onClick={() => void handleSignOut()}
-              className="min-h-[44px] px-5 rounded-xl border border-[#C4D7F2] text-sm font-bold text-[#C9332B] hover:bg-red-50 cursor-pointer"
+              className="min-h-[44px] px-5 rounded-xl border border-[#C4D7F2] text-sm font-bold text-[#1B4D9E] hover:bg-[#EBF3FC] cursor-pointer"
             >
-              {str.signOut}
+              {str.cancel}
             </button>
           </div>
         </div>
       </div>
-    );
-  }
-
-  // Gate 5: Account is pending, rejected, or disabled
-  if (dbUser && (dbUser.status !== 'approved' || !dbUser.isActive)) {
-    return (
-      <AccountStatusScreen
-        lang={lang}
-        onChangeLang={setLang}
-        user={dbUser}
-        onCheckStatus={checkAccountStatus}
-        onSignOut={handleSignOut}
-      />
     );
   }
 

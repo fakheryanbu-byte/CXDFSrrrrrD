@@ -22,7 +22,6 @@ import type {
   UserRole,
   UserStatus,
 } from '../types';
-import { getFirebaseIdToken } from './firebase';
 
 let adminSessionToken: string | null = null;
 let onAuthStatusInvalidated: ((code: string) => void) | null = null;
@@ -50,32 +49,14 @@ export class ApiError extends Error {
 }
 
 async function apiFetch(input: string, init: RequestInit = {}): Promise<Response> {
-  const buildHeaders = (idToken: string | null): Headers => {
-    const headers = new Headers(init.headers);
-    if (idToken) {
-      headers.set('Authorization', `Bearer ${idToken}`);
-    }
-    if (adminSessionToken) {
-      headers.set('X-Admin-Session', adminSessionToken);
-    }
-    if (typeof init.body === 'string' && !headers.has('Content-Type')) {
-      headers.set('Content-Type', 'application/json');
-    }
-    return headers;
-  };
-
-  const idToken = await getFirebaseIdToken(false);
-  const res = await fetch(input, { ...init, headers: buildHeaders(idToken) });
-
-  // Automatically refresh an expired Firebase ID token once before failing
-  if (res.status === 401 && idToken) {
-    const refreshedToken = await getFirebaseIdToken(true);
-    if (refreshedToken && refreshedToken !== idToken) {
-      return fetch(input, { ...init, headers: buildHeaders(refreshedToken) });
-    }
+  const headers = new Headers(init.headers);
+  if (adminSessionToken) {
+    headers.set('X-Admin-Session', adminSessionToken);
   }
-
-  return res;
+  if (typeof init.body === 'string' && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+  return fetch(input, { ...init, headers });
 }
 
 async function parseJson<T>(res: Response): Promise<T> {
